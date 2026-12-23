@@ -2,11 +2,12 @@
 
 ⚠️ このリポジトリは PUBLIC。個人情報・鍵を置かない。
 
-## 現在地（2026-11-02）
+## 現在地（2026-12-23）
 
+- **2026-12-23 速さ・検索・ORI の表記**：写真16枚に `width` `height`（700×700）、入口の2組目以降の12枚に `loading="lazy"`。入口の title を「Tokyo On Foot | 東京を歩いて遊ぶ4つの企画」に（下層4ページの title と OGP の題は変えていない）。`sitemap.xml` の更新日はページごとの最終更新日（入口・ORI＝2026-12-23、ほか3ページ＝2026-10-23）。内容を変えたら、そのページの `lastmod` も直す。ORI：時間の表記を「1時間」の形に（ボタン・板・共有文。板は数字＋小さい「時間」）、幅360px以上で5つが1行に収まるようボタンの左右と間を詰めた（`#times`・`#times button`。320pxでは2行）。外部リンク「経路」「Xに投稿」に ↗（`.pf a::after`）
 - **2026-11-02 ORI の帰る駅**：初期値なし。端末に保存した値（localStorage `ori.home`）だけを使う。帰る駅は人ごとに違うので、ページに特定の駅を初期値や例として置かない（共有文の例も置かない）。未入力・一覧にない駅で引くと入力欄の横に「都内の駅から選ぶ」。入力の末尾の「駅」・「ケ」・空白は吸収して照合する。引く前は「経路・Xに投稿・コピー」を出さない（`.pf[hidden]`）。候補を広げても駅が出ないときは、ボタンの横に「範囲か時間を広げる」（既定の都心・1.5h で約70駅が該当。647駅で確認済み）。`07fa206` `f5ded98`・本番と Artifact 版（v17）に反映済み
-- ORI の未対応（2026-11-02 検収で判明・前からある挙動）：①候補がなく探す幅を広げたときも、板の時間は選んだ値のまま（例：初台→吉祥寺は直線約9.9kmで「1.5h」）②時間ボタンの英字「1h」（文字のルール2）③外部リンク「経路」「Xに投稿」に ↗ がない（ルール7）
-- **2026-10-20 SEO/Search Console**：5ページに canonical・OGP（`img/og.jpg`）・Twitter カード、`robots.txt`・`sitemap.xml` を追加（`a2de21a`・本番反映済み）。Search Console（omata.yusuke1990）に URL プレフィックス `https://tokyo-on-foot.vercel.app/` を登録・所有権確認済み・sitemap 送信済み（送信直後は「取得できませんでした」表示。数日後に再確認）。検証メタは index.html の `<head>`、削除すると所有権が失効する
+- ORI の未対応（2026-11-02 検収で判明・前からある挙動）：候補がなく探す幅を広げたときも、板の時間は選んだ値のまま（例：初台→吉祥寺は直線約9.9kmで「1.5時間」）。どう見せるかが未決。NORI の「時間」の表の見出し「2h・4h・8h」も英字のまま（文字のルール2）
+- **2026-10-20 SEO/Search Console**：5ページに canonical・OGP（`img/og.jpg`）・Twitter カード、`robots.txt`・`sitemap.xml` を追加（`a2de21a`・本番反映済み）。Search Console（個人アカウント）に URL プレフィックス `https://tokyo-on-foot.vercel.app/` を登録・所有権確認済み・sitemap 送信済み（送信直後は「取得できませんでした」表示。数日後に再確認）。検証メタは index.html の `<head>`、削除すると所有権が失効する
 - `index.html`（入口・4企画のカード）＋ 下層 `ori.html` `nori.html` `iwakan.html` `kiguya.html`（説明→最後に遷移先）＋ `style.css` ＋ `img/`（16枚・各企画4枚の正方形・計2.1MB）。ORI の抽選は `ori.html` の末尾。構成は j-cat.co.jp の事業一覧の比率（番号・英字大・和文小・正方形写真・1px罫・pillボタン）
 - 世界観 v2：藍 #1F3352 ／ 和紙の白 #F7F4EE＋薄い粒 ／ 金茶 #B08A4A。書体＝Crimson Pro（英字）・Shippori Mincho B1（和文見出し）・Zen Kaku Gothic New（本文）。生成り #F1ECE2 は廃止
 - 4企画：01 ORI（抽選つき・帰る駅はユーザー指定・範囲＝都心10区／23区／都内。駅→区の対応は国土数値情報 N03-2025 東京都で点を区に落とした。多摩の駅は区なし）／02 NORI（nori-olive-eta.vercel.app へ）／03 違和看／04 危惧屋（X の #危惧屋 へ）
@@ -16,9 +17,9 @@
 - Artifact 版（claude.ai/artifact/A1zXELsKZCop3NCtFpoLMa・非公開）は index をページ、他を files として同じ内容を公開。更新はこのリポジトリ → Artifact の順。files だけの差し替えはできないので、ページの index.html を read で取って一緒に publish する。ページを足すときは `scratchpad/gen.py` 相当の生成でなく、各 html を直接編集してよい
 
 ## インフラ情報
-- Vercelアカウント: omata.yusuke1990@gmail.com / team slug `omt1990`（push で自動デプロイ。CLI 直デプロイ禁止）
+- Vercelアカウント: 個人アカウント / team slug `omt1990`（push で自動デプロイ。CLI 直デプロイ禁止）
 - Supabase: 不要（データを持たない）
-- GitHubリポジトリ: omt1990/tokyo-on-foot（PUBLIC）。push は `GH_TOKEN=$(gh auth token --user omt1990) git push`、コミットの author は omata.yusuke1990@gmail.com を指定する（このマシンの git 既定は別アカウント）
+- GitHubリポジトリ: omt1990/tokyo-on-foot（PUBLIC）。push は `GH_TOKEN=$(gh auth token --user omt1990) git push`、コミットの author は個人アカウントのアドレスを指定する（このマシンの git 既定は別アカウント）
 - 本番URL: https://tokyo-on-foot.vercel.app（2026-10-13 接続。デプロイの成否は GitHub の deployments → statuses で見る）
 - ステータス: LIVE
 - 区分: 個人

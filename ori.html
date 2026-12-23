@@ -30,7 +30,7 @@
 <a class="back" href="index.html">Tokyo On Foot</a>
 <header class="shero">
   <div><div class="head"><span class="num">01</span><h1 class="name">ORI</h1><span class="tag">ひとり</span></div><p class="sub">降りて、歩く。</p></div>
-  <div class="pic"><img src="img/ori-1.jpg" alt=""><img src="img/ori-2.jpg" alt=""><img src="img/ori-3.jpg" alt=""><img src="img/ori-4.jpg" alt=""><div class="card"><i></i><b>ORI</b></div></div>
+  <div class="pic"><img src="img/ori-1.jpg" alt="" width="700" height="700"><img src="img/ori-2.jpg" alt="" width="700" height="700"><img src="img/ori-3.jpg" alt="" width="700" height="700"><img src="img/ori-4.jpg" alt="" width="700" height="700"><div class="card"><i></i><b>ORI</b></div></div>
 </header>
 <section class="sec"><h2>遊び方</h2>
   <div class="flow"><div><b>01</b>帰る駅・範囲・時間を選ぶ</div><div><b>02</b>駅ガチャを引く</div><div><b>03</b>出た駅で降りて、歩く</div></div></section>
@@ -72,7 +72,7 @@ function inArea(s){return area==="all"?true:area==="23"?!!s[3]:CORE.has(s[3])}
 function setArea(a){area=a;try{localStorage.setItem("ori.area",a)}catch(_){}for(const k in AREAS)document.getElementById(AREAS[k]).setAttribute("aria-pressed",k===a)}
 for(const k in AREAS)document.getElementById(AREAS[k]).onclick=()=>setArea(k);
 setArea(area);
-const T=[{l:"1h",h:1},{l:"1.5h",h:1.5},{l:"2h",h:2},{l:"3h",h:3},{l:"5h",h:5}];
+const T=[{l:"1時間",h:1},{l:"1.5時間",h:1.5},{l:"2時間",h:2},{l:"3時間",h:3},{l:"5時間",h:5}];
 let mode="home",t=1;
 const R=Math.PI/180;
 function d(a,b){const y=(a[0]-b[0])*111,x=(a[1]-b[1])*111*Math.cos((a[0]+b[0])/2*R);return Math.hypot(x,y)}
@@ -95,7 +95,7 @@ document.getElementById("copy").onclick=async e=>{const b=e.currentTarget,s=shar
 function show(a,bName,bPos){cur=[a[0],bName,T[t].l];setShare();document.getElementById("pf").hidden=false;
   document.getElementById("from").textContent=a[0];
   document.getElementById("to").textContent=bName;
-  document.getElementById("hrs").textContent=T[t].l;
+  document.getElementById("hrs").innerHTML=T[t].h+"<small>時間</small>";
   document.getElementById("map").href=link([a[1],a[2]],bPos);last=a[0];
   const p=document.getElementById("plate");p.classList.remove("new");void p.offsetWidth;p.classList.add("new");
 }
