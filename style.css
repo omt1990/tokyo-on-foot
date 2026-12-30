@@ -135,36 +135,3 @@ td.h{font-weight:500;white-space:nowrap}
   .sec{grid-template-columns:1fr;gap:12px}
   .flow{grid-template-columns:1fr}
 }
-
-/* ---- yamanote: 歩きながら片手で押す ---- */
-.yhero{padding-bottom:32px}
-.yhero .name.ja{font-size:clamp(38px,6.5vw,60px)}
-.yhero .sub{font-size:clamp(20px,3.4vw,28px);margin-top:16px}
-.mid b{display:block;font-weight:400;margin-top:2px}
-.pf a[hidden],.mid b[hidden],.ybtn[hidden],.lk2[hidden]{display:none}
-.ybtn{width:100%;justify-content:center;font-size:17px;letter-spacing:.14em;padding:20px 16px;min-height:64px}
-.ybtn:disabled{opacity:.55}
-.ysub{display:flex;gap:22px;justify-content:flex-end;min-height:20px}
-.lk2{background:none;border:0;border-radius:0;padding:0 0 2px;border-bottom:1px solid var(--rule);font-size:12px;letter-spacing:.14em;color:var(--sub)}
-.ykv{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ykv span{font-family:var(--en);font-size:22px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-#loop{max-width:400px}
-#loop svg{display:block;width:100%;height:auto}
-#loop line{stroke:var(--rule);stroke-width:2;stroke-linecap:round}
-#loop line.d{stroke:var(--gold);stroke-width:3.5}
-#loop circle{fill:var(--bg);stroke:var(--sub);stroke-width:1.2}
-#loop circle.d{fill:var(--gold);stroke:var(--gold)}
-#loop circle.h{fill:var(--fg);stroke:var(--fg)}
-#loop text{font-family:var(--go);font-size:11px;fill:var(--sub);letter-spacing:.04em}
-#loop text.h{fill:var(--fg);font-weight:700}
-#list{list-style:none;margin:0;padding:0;font-size:15px;max-width:520px}
-#list li{display:grid;grid-template-columns:12px 1.8em minmax(0,1fr) auto 3.2em;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding:9px 2px}
-#list i{width:8px;height:8px;border:1.5px solid var(--gold-soft);transform:rotate(45deg);display:block;margin-left:2px}
-#list li.ok i{background:var(--gold);border-color:var(--gold)}
-#list li.nx .nm{font-weight:700}
-#list .no,#list .km,#list .tm{font-family:var(--en);font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
-#list .km,#list .tm{text-align:right}
-#list li.ok .tm{color:var(--fg)}
-/* 見た目は変えず、押せる範囲だけ上下左右に広げる（44px以上） */
-.ytool .pf a,.ytool .pf button.lk,.lk2{position:relative}
-.ytool .pf a::before,.ytool .pf button.lk::before,.lk2::before{content:"";position:absolute;inset:-13px -8px}
