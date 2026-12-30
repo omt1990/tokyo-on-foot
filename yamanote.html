@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="池袋から外回りで30駅を歩く。お題、スタンプ、5駅ごとのボーナスルーレット">
+<meta name="description" content="池袋から外回りで30駅を歩く。区間ごとのルーレットで、歩くか電車かが決まる。お題とスタンプつき">
 <meta name="theme-color" content="#8ED03F">
 <title>山手線一周 | Tokyo On Foot</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tokyo On Foot">
 <meta property="og:title" content="山手線一周 — Tokyo On Foot">
-<meta property="og:description" content="池袋から外回りで30駅を歩く。お題、スタンプ、5駅ごとのボーナスルーレット">
+<meta property="og:description" content="池袋から外回りで30駅を歩く。区間ごとのルーレットで、歩くか電車かが決まる。お題とスタンプつき">
 <meta property="og:url" content="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="山手線一周 — Tokyo On Foot">
-<meta name="twitter:description" content="池袋から外回りで30駅を歩く。お題、スタンプ、5駅ごとのボーナスルーレット">
+<meta name="twitter:description" content="池袋から外回りで30駅を歩く。区間ごとのルーレットで、歩くか電車かが決まる。お題とスタンプつき">
 <meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +37,13 @@
 <section class="card now" aria-label="いまの区間">
   <div class="leg"><div><small id="lb-from">いま</small><b id="from"></b></div><span class="km" id="segkm"></span><div class="r"><small>つぎ</small><b id="to"></b></div></div>
   <div class="res" id="fin" hidden><b id="fin-t"></b><span id="fin-s"></span></div>
+  <div class="roubox" id="roubox">
+    <p class="msg" id="rou-msg"></p>
+    <div class="wheelbox"><div class="pin"></div><div class="wheel" id="wheel"></div></div>
+    <button class="big" id="spin" type="button">ルーレットを回す</button>
+  </div>
+  <p class="res" id="rou-res" hidden><b id="rou-t"></b><span id="rou-s"></span></p>
   <button class="big" id="hit" type="button"></button>
-  <div class="tix" id="tix"></div>
   <div class="links"><a id="map" target="_blank" rel="noopener">経路</a><a id="post" target="_blank" rel="noopener">Xに投稿</a><button id="copy" type="button">コピー</button><button id="undo" type="button">ひとつ戻す</button></div>
 </section>
 
@@ -54,14 +59,6 @@
   <p class="q" id="odai"></p>
   <button class="tog" id="odone" type="button" aria-pressed="false">できた</button>
   <p class="note" id="odai-n"></p>
-</section>
-
-<section class="card rou"><h2>ボーナスルーレット</h2>
-  <p class="msg" id="rou-msg"></p>
-  <div class="wheelbox"><div class="pin"></div><div class="wheel" id="wheel"></div></div>
-  <button class="big" id="spin" type="button">回す</button>
-  <p class="res" id="rou-res" hidden><b id="rou-t"></b><span id="rou-s"></span></p>
-  <p class="note">5駅ごとに1回。電車が出たら、きっぷになる。きっぷは好きなときに使える</p>
 </section>
 
 <section class="card"><h2>スタンプ</h2>
@@ -80,7 +77,7 @@
 </section>
 
 <section class="card"><h2>決まり</h2>
-  <dl><dt>到着</dt><dd>駅の前に着いたら押す</dd><dt>寄り道</dt><dd>自由</dd><dt>お題</dt><dd>区間ごとに1つ。やるかどうかは自由</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中だけに残る</dd></dl>
+  <dl><dt>到着</dt><dd>駅の前に着いたら押す</dd><dt>寄り道</dt><dd>自由</dd><dt>ルーレット</dt><dd>区間ごとに1回まわす。歩くか、電車か。電車は8マス中1マス。歩きが3駅続くと2マス、4駅で3マス、5駅からは4マス。電車に乗ると1マスに戻る</dd><dt>お題</dt><dd>区間ごとに1つ。やるかどうかは自由</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中だけに残る</dd></dl>
   <div class="links"><button id="reset" type="button">最初から</button></div>
 </section>
 <footer>
@@ -94,20 +91,20 @@
 const S=[["池袋",35.73005,139.7106],["大塚",35.73179,139.72794],["巣鴨",35.73375,139.73919],["駒込",35.73652,139.74763],["田端",35.73748,139.76157],["西日暮里",35.73275,139.76727],["日暮里",35.72806,139.77116],["鶯谷",35.72145,139.77803],["上野",35.713,139.77653],["御徒町",35.70719,139.77472],["秋葉原",35.69844,139.77402],["神田",35.69242,139.77088],["東京",35.68096,139.76637],["有楽町",35.6755,139.7628],["新橋",35.66612,139.75875],["浜松町",35.65541,139.75713],["田町",35.64574,139.74761],["高輪ゲートウェイ",35.63538,139.74064],["品川",35.6283,139.73874],["大崎",35.61985,139.72807],["五反田",35.62608,139.72398],["目黒",35.63272,139.71568],["恵比寿",35.6468,139.70934],["渋谷",35.65898,139.70165],["原宿",35.67132,139.70271],["代々木",35.68379,139.70198],["新宿",35.6898,139.69993],["新大久保",35.70093,139.70025],["高田馬場",35.71303,139.70434],["目白",35.72039,139.70628]];
 /* お題。NORI の30件と同じ（2026-10-23 確定）。区間ごとに1つ、順番は出発のときに混ぜる */
 const M=["地元の人が勧める店に入る","地元の人に道を聞く","坂の名前を見つける","商店街のアーケードをくぐる","神社か寺で手を合わせる","川か橋の名前を読む","手書きの看板を見つける","公園のベンチに3分座る","駅前の銅像か碑を見つける","個人のパン屋でパンを買う","踏切を渡る","銭湯の煙突を見つける","車が通れない道を100m歩く","歩道橋の上から写真を撮る","猫を見つける","古い井戸かポンプを見つける","石段を登る","区の境の表示を見つける","街の音を10秒録る","丸いポストを見つける","旧町名の表示を見つける","縦書きの看板を見つける","消えかけた文字を見つける","昭和の文字を見つける","創業年のある店を見つける","シャッターの絵を見つける","マンホールの絵柄を撮る","公衆電話を見つける","一番大きい番号の出口から出る","道に出た植木鉢を撮る"];
-/* ルーレットの8マス。上から時計回り。k＝電車に乗れる駅の数 */
-const R=[{l:"歩く",t:"歩く！",s:"電車はなし。足で行く"},{l:"電車\n1駅",t:"電車で1駅！",s:"きっぷが1枚。好きなときに使える",k:1},{l:"歩く",t:"歩く！",s:"電車はなし。足で行く"},{l:"座って\n15分",t:"座って15分",s:"どこかに座って休む"},{l:"歩く",t:"歩く！",s:"電車はなし。足で行く"},{l:"おやつ",t:"おやつ1つ",s:"好きなものを1つ食べる"},{l:"電車\n2駅",t:"電車で2駅！",s:"2駅ぶんのきっぷ。好きなときに使える",k:2},{l:"電車\n1駅",t:"電車で1駅！",s:"きっぷが1枚。好きなときに使える",k:1}];
-const N=S.length,K=1.3,V=4.5,EVERY=5,KEY="yamanote.v2",URL0="https://tokyo-on-foot.vercel.app/yamanote.html";
+/* ルーレットは8マス。電車のマスの数は、歩きが続いた駅の数で増える（3駅で2、4駅で3、5駅からは4）。電車に乗ると1に戻る */
+const SL=8,TR=[1,5,3,7],trains=k=>k>=5?4:k>=4?3:k>=3?2:1;
+const N=S.length,K=1.3,V=4.5,KEY="yamanote.v3",URL0="https://tokyo-on-foot.vercel.app/yamanote.html";
 const rad=x=>x*Math.PI/180;
 function hav(a,b){const x=Math.sin(rad(b[1]-a[1])/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(rad(b[2]-a[2])/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const seg=S.map((s,i)=>hav(s,S[(i+1)%N])*K),cum=[0];seg.forEach(x=>cum.push(cum[cum.length-1]+x));
 const TOTAL=cum[N],st=k=>S[k%N],$=id=>document.getElementById(id);
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* 記録（端末の中だけ）。t0＝出発、a＝到着の列 {t:時刻, r:電車なら1, d:お題ができたら1}、
-   ord＝お題の順、d＝いまの区間のお題、spun＝回した数、tix＝きっぷ（駅の数）、ride＝いま電車で進める残りの駅、res＝最後に出たマス */
-const blank=()=>({t0:null,a:[],ord:[],d:0,spun:0,tix:[],ride:0,res:null});
+   ord＝お題の順、d＝いまの区間のお題、leg＝いまの区間のルーレットの結果 {r:電車なら1}。まだ回していなければ null */
+const blank=()=>({t0:null,a:[],ord:[],d:0,leg:null});
 let log=blank();
 try{const j=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(j&&(j.t0===null||typeof j.t0==="number")&&Array.isArray(j.a)&&j.a.length<=N&&j.a.every(x=>x&&typeof x.t==="number")&&Array.isArray(j.ord)&&Array.isArray(j.tix))log=Object.assign(blank(),j)}catch(_){}
+  if(j&&(j.t0===null||typeof j.t0==="number")&&Array.isArray(j.a)&&j.a.length<=N&&j.a.every(x=>x&&typeof x.t==="number")&&Array.isArray(j.ord))log=Object.assign(blank(),j)}catch(_){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(log))}catch(_){}}
 function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const km=x=>x.toFixed(1)+"km";
@@ -143,15 +140,17 @@ const stamps=[],rows=[];
 for(let k=1;k<=N;k++){const li=document.createElement("li");li.innerHTML="<i></i><span></span>";li.lastChild.textContent=st(k)[0];stamps.push($("stamps").appendChild(li))}
 for(let k=0;k<=N;k++){const li=document.createElement("li");
   li.innerHTML="<span class=\"no\">"+(k?String(k).padStart(2,"0"):"")+"</span><span class=\"nm\">"+st(k)[0]+"</span><span class=\"km\">"+(k?km(cum[k]):"")+"</span><span class=\"tm\"></span>";rows.push($("list").appendChild(li))}
-/* ルーレットの文字 */
-const wheel=$("wheel");let rot=0,spinning=false;
-R.forEach((r,i)=>{const s=document.createElement("span");s.style.transform="rotate("+(i*45+22.5)+"deg) translateY(-"+(r.l.includes("\n")?122:110)+"px)";s.innerHTML=r.l.replace("\n","<br>");wheel.appendChild(s)});
+/* ルーレット。k＝電車のマスの数 */
+const wheel=$("wheel"),DEG=360/SL;let rot=0,spinning=false,drawn=0;
+const streak=()=>{let c=0;for(let i=log.a.length-1;i>=0&&!log.a[i].r;i--)c++;return c};
+function drawWheel(k){if(k===drawn)return;drawn=k;const on=TR.slice(0,k);wheel.textContent="";
+  wheel.style.background="conic-gradient("+[...Array(SL).keys()].map(i=>(on.includes(i)?"var(--blue)":i%2?"var(--paper)":"var(--bg)")+" "+i*DEG+"deg "+(i+1)*DEG+"deg").join(",")+")";
+  for(let i=0;i<SL;i++){const s=document.createElement("span");s.style.transform="rotate("+(i*DEG+DEG/2)+"deg) translateY(-112px)";s.textContent=on.includes(i)?"電車":"歩く";wheel.appendChild(s)}}
 $("r-km").textContent="約"+Math.round(TOTAL)+"km（駅と駅の直線×"+K+"の目安）";
 $("r-h").textContent="約"+dur(TOTAL/V*36e5)+"（時速"+V+"km、休みは別）";
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 function confetti(){if(still)return;const c=$("conf"),col=["#8ED03F","#FF5C93","#FFD93B","#6FD3FF","#FFFFFF"];
   for(let i=0;i<36;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=col[i%5];p.style.animationDelay=Math.random()*.5+"s";p.style.animationDuration=1.4+Math.random()*1.2+"s";c.appendChild(p);setTimeout(()=>p.remove(),3400)}}
-const avail=()=>log.a.length>=N?0:Math.min(Math.floor((N-1)/EVERY),Math.floor(log.a.length/EVERY))-log.spun;
 function render(){
   const n=log.a.length,on=log.t0!==null,end=n===N,now=Date.now(),u=sums();
   $("b-n").textContent=n;
@@ -160,11 +159,15 @@ function render(){
   $("fin").hidden=!end;if(end){$("fin-t").textContent=u.tn?"一周！":"歩いて一周！";$("fin-s").textContent="歩き"+km(u.w)+(u.tn?"・電車"+u.tn+"駅":"")+"・"+dur(log.a[N-1].t-log.t0)+"・お題★"+u.star}
   $("map").hidden=end;if(!end)$("map").href=route(n,n+1);
   $("post").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText());
-  const hit=$("hit");hit.hidden=end;hit.classList.toggle("ride",log.ride>0);
-  hit.textContent=!on?"池袋を出発":(log.ride>0?"🚃 電車で":"")+st(n+1)[0]+"に着いた";
+  /* 区間ごとに、まずルーレット。出たら到着のボタンに変わる */
+  const und=on&&!end&&!log.leg,tr=!!(log.leg&&log.leg.r),k=trains(streak());
+  $("roubox").hidden=!(und||spinning);if(und&&!spinning)drawWheel(k);
+  $("rou-msg").textContent="電車は"+SL+"マス中"+k+"マス"+(k>1?"（歩きが"+streak()+"駅続いた）":"");$("spin").disabled=spinning;
+  const shown=on&&!end&&log.leg&&!spinning;$("rou-res").hidden=!shown;
+  if(shown){$("rou-t").textContent=tr?"電車！":"歩く！";$("rou-s").textContent=st(n)[0]+"から"+st(n+1)[0]+"まで、"+(tr?"電車に乗る":"歩く")}
+  const hit=$("hit");hit.hidden=end||und||spinning;hit.classList.toggle("ride",tr);
+  hit.textContent=!on?"池袋を出発":(tr?"🚃 電車で":"")+st(n+1)[0]+"に着いた";
   $("undo").hidden=!on;$("reset").parentNode.hidden=!on;
-  const tix=$("tix");tix.textContent="";
-  if(on&&!end&&!log.ride)log.tix.forEach((k,i)=>{const b=document.createElement("button");b.type="button";b.textContent="🎫 きっぷを使う（電車で"+k+"駅）";b.onclick=()=>{log.ride=Math.min(k,N-log.a.length);log.tix.splice(i,1);save();render();toast("つぎの"+log.ride+"駅は電車")};tix.appendChild(b)});
   $("k-walk").textContent=km(u.w);$("k-train").textContent=u.tn+"駅";$("k-left").textContent=km(TOTAL-cum[n]);
   $("k-time").textContent=on?dur((end?log.a[N-1].t:now)-log.t0):"—";
   $("k-eta-lb").textContent=end?"到着":"到着の予想";
@@ -173,11 +176,6 @@ function render(){
   const od=on&&!end;$("odai").textContent=od?M[log.ord[n]]:end?"お題 ★"+u.star+" / "+N:"出発すると、区間ごとにお題が1つ出る";
   $("odone").hidden=!od;$("odone").setAttribute("aria-pressed",log.d?"true":"false");
   $("odai-n").textContent=od?st(n)[0]+"から"+st(n+1)[0]+"までの間に":"";$("odai-n").hidden=!od;
-  /* ルーレット */
-  const av=avail(),left=Math.floor((N-1)/EVERY)-log.spun;
-  $("rou-msg").textContent=av>0?"回せる！（"+av+"回）":end||left<=0?"ルーレットはおしまい":"あと"+(EVERY-n%EVERY)+"駅で回せる";
-  $("spin").disabled=av<=0||spinning;
-  if(log.res!==null&&!spinning){$("rou-res").hidden=false;$("rou-t").textContent=R[log.res].t;$("rou-s").textContent=R[log.res].s}else $("rou-res").hidden=true;
   /* 路線・スタンプ・時刻 */
   L.forEach((l,i)=>l.setAttribute("class",i<n?(log.a[i].r?"t":"d"):""));
   C.forEach((c,i)=>{const here=on&&i===n%N;c.setAttribute("class",here?"h":(i<=n&&on)||end?"d":"");c.setAttribute("r",here?7:4);T[i].setAttribute("class",here?"h":"")});
@@ -186,21 +184,20 @@ function render(){
 }
 $("hit").onclick=e=>{const b=e.currentTarget;if(b.disabled)return;
   if(log.t0===null){log=blank();log.t0=Date.now();log.ord=shuffle(N);toast("いってらっしゃい！")}
-  else if(log.a.length<N){const r=log.ride>0?1:0;log.a.push({t:Date.now(),r,d:log.d?1:0});if(r)log.ride--;log.d=0;
+  else if(log.a.length<N&&log.leg){log.a.push({t:Date.now(),r:log.leg.r?1:0,d:log.d?1:0});log.leg=null;log.d=0;
     const n=log.a.length;stamps[n-1].classList.add("new");confetti();
-    toast(n===N?"一周！ おつかれさま":avail()>0?n+"駅目！ ルーレットが回せる":n+"駅目！ あと"+(N-n)+"駅")}
+    toast(n===N?"一周！ おつかれさま":n+"駅目！ あと"+(N-n)+"駅")}
   save();render();if(log.a.length)stamps[log.a.length-1].classList.add("new");
   b.disabled=true;setTimeout(()=>b.disabled=false,1500)};
 $("odone").onclick=()=>{log.d=log.d?0:1;save();render()};
-$("undo").onclick=()=>{if(log.a.length){const x=log.a.pop();if(x.r)log.ride++;log.d=x.d?1:0}else log.t0=null;save();render()};
+$("undo").onclick=()=>{if(spinning)return;if(log.a.length){const x=log.a.pop();log.leg={r:x.r?1:0};log.d=x.d?1:0}else{log.t0=null;log.leg=null}save();render()};
 $("reset").onclick=()=>{if(confirm("記録を消して、最初からにする")){log=blank();save();render()}};
-$("spin").onclick=()=>{if(spinning||avail()<=0)return;
-  const i=Math.floor(Math.random()*R.length),r=R[i];
+$("spin").onclick=()=>{if(spinning||log.t0===null||log.leg||log.a.length>=N)return;
+  const k=trains(streak());drawWheel(k);const i=Math.floor(Math.random()*SL),r=TR.slice(0,k).includes(i)?1:0;
   /* 結果は回す前に決めて保存する。途中で閉じても回し直しにならない */
-  log.spun++;log.res=i;if(r.k)log.tix.push(r.k);save();
-  spinning=true;$("spin").disabled=true;$("rou-res").hidden=true;$("tix").textContent="";
-  rot=Math.ceil(rot/360)*360+360*5+(360-(i*45+22.5));wheel.style.transform="rotate("+rot+"deg)";
-  setTimeout(()=>{spinning=false;render();if(r.k)confetti();toast(r.t)},still?50:4400)};
+  log.leg={r};save();spinning=true;$("spin").disabled=true;
+  rot=Math.ceil(rot/360)*360+360*5+(360-(i*DEG+DEG/2));wheel.style.transform="rotate("+rot+"deg)";
+  setTimeout(()=>{spinning=false;render();if(r)confetti();toast(r?"電車！":"歩く！")},still?50:5600)};
 $("copy").onclick=async e=>{const b=e.currentTarget,s=shareText();
   try{await navigator.clipboard.writeText(s);b.textContent="コピー済み"}catch(_){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");b.textContent="コピー済み"}catch(__){}ta.remove()}
   setTimeout(()=>b.textContent="コピー",1600)};
