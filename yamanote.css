@@ -9,8 +9,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 a{color:inherit}
 button{font-family:var(--body);color:var(--ink);cursor:pointer}
 [hidden]{display:none!important}
-.back{align-self:flex-start;font-weight:700;font-size:13px;text-decoration:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:100px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);min-height:44px;display:inline-flex;align-items:center}
-.back::before{content:"\2190  "}
 /* 見出し */
 .hero{position:relative;padding:6px 0 4px}
 .hero h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(52px,17vw,84px);line-height:1.04;letter-spacing:.01em}
