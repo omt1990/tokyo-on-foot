@@ -22,12 +22,11 @@
 <meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="yamanote.css">
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="index.html">Tokyo On Foot</a>
 <header class="hero">
   <h1>山手線<br><em>一周</em></h1>
   <p id="lead"></p>
@@ -46,7 +45,7 @@
   <p class="res" id="rou-res" hidden><b id="rou-t"></b><span id="rou-s"></span></p>
   <a class="big map" id="map" target="_blank" rel="noopener" hidden>Google マップで道を見る</a>
   <button class="big" id="hit" type="button"></button>
-  <div class="links"><a id="post" target="_blank" rel="noopener">Xに投稿</a><button id="copy" type="button">コピー</button><button id="undo" type="button">ひとつ戻す</button></div>
+  <div class="links"><button id="undo" type="button">ひとつ戻す</button></div>
 </section>
 
 <section class="stats" aria-label="記録">
@@ -87,7 +86,7 @@
 const S=[["池袋",35.73005,139.7106],["大塚",35.73179,139.72794],["巣鴨",35.73375,139.73919],["駒込",35.73652,139.74763],["田端",35.73748,139.76157],["西日暮里",35.73275,139.76727],["日暮里",35.72806,139.77116],["鶯谷",35.72145,139.77803],["上野",35.713,139.77653],["御徒町",35.70719,139.77472],["秋葉原",35.69844,139.77402],["神田",35.69242,139.77088],["東京",35.68096,139.76637],["有楽町",35.6755,139.7628],["新橋",35.66612,139.75875],["浜松町",35.65541,139.75713],["田町",35.64574,139.74761],["高輪ゲートウェイ",35.63538,139.74064],["品川",35.6283,139.73874],["大崎",35.61985,139.72807],["五反田",35.62608,139.72398],["目黒",35.63272,139.71568],["恵比寿",35.6468,139.70934],["渋谷",35.65898,139.70165],["原宿",35.67132,139.70271],["代々木",35.68379,139.70198],["新宿",35.6898,139.69993],["新大久保",35.70093,139.70025],["高田馬場",35.71303,139.70434],["目白",35.72039,139.70628]];
 /* ルーレットは8マス。電車のマスの数は、歩きが続いた駅の数で増える（3駅で2、4駅で3、5駅からは4）。電車に乗ると1に戻る */
 const SL=8,TR=[1,5,3,7],trains=k=>k>=5?4:k>=4?3:k>=3?2:1;
-const N=S.length,K=1.3,V=4.5,KEY="yamanote.v4",URL0="https://tokyo-on-foot.vercel.app/yamanote.html";
+const N=S.length,K=1.3,V=4.5,KEY="yamanote.v4";
 const rad=x=>x*Math.PI/180,$=id=>document.getElementById(id);
 function hav(a,b){const x=Math.sin(rad(b[1]-a[1])/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(rad(b[2]-a[2])/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const SEG=S.map((s,i)=>hav(s,S[(i+1)%N])*K),TOTAL=SEG.reduce((a,b)=>a+b,0);
@@ -106,13 +105,6 @@ const km=x=>x.toFixed(1)+"km";
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 function dur(ms){const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?h+"時間"+(m%60)+"分":m+"分"}
 function sums(){let w=0,t=0,tn=0;log.a.forEach((x,i)=>{if(x.r){t+=seg(i);tn++}else w+=seg(i)});return{w,t,tn}}
-function shareText(){
-  const n=log.a.length,u=sums();let s;
-  if(log.t0===null)s="山手線一周\n"+(log.s===null?"":st(0)[0]+"から")+"外回りで30駅";
-  else if(n===0)s="山手線一周\n"+st(0)[0]+"を出発 "+hm(log.t0);
-  else{const e="歩き約"+Math.round(u.w)+"km"+(u.tn?"・電車"+u.tn+"駅":"")+"・"+dur(log.a[n-1].t-log.t0);
-    s=(n===N?"山手線一周 30/30\n"+st(0)[0]+"に戻った\n":"山手線一周 "+n+"/30\n"+st(n)[0]+"に着いた\n")+e+"\n"+log.a.map(x=>x.r?"🚃":"🟩").join("")+"⬜".repeat(N-n)}
-  return s+"\n#TokyoOnFoot\n"+URL0}
 /* 経路。Google マップは経由地が9つまでなので、一周は10駅ずつに分ける。座標で渡すと近くの店の名前に変わるので、駅名で渡す */
 function route(i,j){const q=k=>encodeURIComponent(st(k)[0]+"駅 山手線");let u="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+q(i)+"&destination="+q(j);
   const w=[];for(let k=i+1;k<j;k++)w.push(q(k));return w.length?u+"&waypoints="+w.join("%7C"):u}
@@ -161,7 +153,6 @@ function render(){
   $("lb-from").textContent=end?"ゴール":"いま";$("from").textContent=st(n)[0];$("to").textContent=end?"":st(n+1)[0];
   $("to").parentNode.hidden=end;$("segkm").hidden=end;$("segkm").textContent=km(seg(n));
   $("fin").hidden=!end;if(end){$("fin-t").textContent=u.tn?"一周！":"歩いて一周！";$("fin-s").textContent="歩き"+km(u.w)+(u.tn?"・電車"+u.tn+"駅":"")+"・"+dur(log.a[N-1].t-log.t0)}
-  $("post").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText());
   /* 区間ごとに、まずルーレット。出たら到着のボタンに変わる。歩きなら、その区間の Google マップも出す */
   const und=on&&!end&&!log.leg,tr=!!(log.leg&&log.leg.r),k=trains(streak());
   $("roubox").hidden=!(und||spinning);if(und&&!spinning)drawWheel(k);
@@ -171,7 +162,7 @@ function render(){
   $("map").hidden=!(shown&&!tr);if(shown&&!tr)$("map").href=route(n,n+1);
   const hit=$("hit");hit.hidden=end||und||spinning;hit.disabled=!pk||hit.dataset.lock==="1";hit.classList.toggle("ride",tr);
   hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"🚃 電車で":"")+st(n+1)[0]+"に着いた";
-  $("undo").hidden=!on;$("reset").parentNode.hidden=!on;
+  $("undo").parentNode.hidden=!on;$("reset").parentNode.hidden=!on;
   $("k-walk").textContent=km(u.w);$("k-train").textContent=u.tn+"駅";$("k-left").textContent=km(TOTAL-done);
   $("k-time").textContent=on?dur((end?log.a[N-1].t:now)-log.t0):"—";
   $("k-eta-lb").textContent=end?"到着":"到着の予想";
@@ -200,9 +191,6 @@ $("spin").onclick=()=>{if(spinning||log.t0===null||log.leg||log.a.length>=N)retu
   log.leg={r};save();spinning=true;$("spin").disabled=true;
   rot=Math.ceil(rot/360)*360+360*5+(360-(i*DEG+DEG/2));wheel.style.transform="rotate("+rot+"deg)";
   setTimeout(()=>{spinning=false;render();if(r)confetti();toast(r?"電車！":"歩く！")},still?50:5600)};
-$("copy").onclick=async e=>{const b=e.currentTarget,s=shareText();
-  try{await navigator.clipboard.writeText(s);b.textContent="コピー済み"}catch(_){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");b.textContent="コピー済み"}catch(__){}ta.remove()}
-  setTimeout(()=>b.textContent="コピー",1600)};
 render();setInterval(()=>{if(!spinning)render()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!spinning)render()});
 </script>
 </body>
