@@ -168,3 +168,5 @@ td.h{font-weight:500;white-space:nowrap}
 /* 見た目は変えず、押せる範囲だけ上下左右に広げる（44px以上） */
 .ytool .pf a,.ytool .pf button.lk,.lk2{position:relative}
 .ytool .pf a::before,.ytool .pf button.lk::before,.lk2::before{content:"";position:absolute;inset:-13px -8px}
+.yroute{display:flex;flex-direction:column;gap:14px;max-width:520px}
+.yroute .btn{min-height:44px}
