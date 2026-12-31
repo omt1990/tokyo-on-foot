@@ -5,21 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
 <meta name="theme-color" content="#8ED03F">
-<title>山手線一周 | Tokyo On Foot</title>
+<title>山手線一周</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tokyo On Foot">
-<meta property="og:title" content="山手線一周 — Tokyo On Foot">
+<meta property="og:title" content="山手線一周">
 <meta property="og:description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
 <meta property="og:url" content="https://tokyo-on-foot.vercel.app/yamanote.html">
-<meta property="og:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="山手線一周 — Tokyo On Foot">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="山手線一周">
 <meta name="twitter:description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
-<meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
@@ -251,7 +246,7 @@ $("live").onclick=async e=>{if(view||log.t0===null)return;const b=e.currentTarge
     try{await navigator.clipboard.writeText(u);toast("ライブのリンクをコピーした")}catch(_){prompt("このリンクを送る",u)}return}
   b.disabled=true;
   try{await fbAuth();const c=new Uint8Array(20);crypto.getRandomValues(c);log.live=Array.from(c,x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");save();render();toast("ライブ共有を始めた。もう一度押すとリンクを送れる")}
-  catch(_){toast("ライブ共有を始められなかった。電波を確かめる")}
+  catch(x){toast("ライブ共有を始められなかった（"+String(x&&(x.code||x.message)||x).slice(0,60)+"）")}
   b.disabled=false};
 $("live-off").onclick=()=>{if(view||!log.live)return;if(confirm("ライブ共有をやめる。送ったリンクは見られなくなる")){liveOff();save();render();toast("ライブ共有をやめた")}};
 if(view&&view.live)fb().then(f=>f.D.onValue(f.D.ref(f.db,"walks/"+view.live),sn=>{const v=sn.val(),d=v&&dec(v.p);
