@@ -224,7 +224,7 @@ function render(){
   if(shown){$("rou-t").textContent=tr?"電車！":"歩く！";$("rou-s").textContent=st(n)[0]+"から"+st(n+1)[0]+"まで、"+(tr?"電車に乗る":"歩く")}
   $("map").hidden=!(shown&&!tr);if(shown&&!tr)$("map").href=route(n,n+1);
   const hit=$("hit");hit.hidden=end||und||spinning||!!view;hit.disabled=!pk||hit.dataset.lock==="1";hit.classList.toggle("ride",tr);
-  hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"🚃 電車で":"")+st(n+1)[0]+"に着いた";
+  hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"電車で":"")+st(n+1)[0]+"に着いた";
   $("undo").parentNode.hidden=!on||!!view;$("share").hidden=end;$("livebox").hidden=!on||!!view;$("live").hidden=!!log.live;$("live-send").hidden=!log.live;$("live-off").hidden=!log.live;paint();$("fin-acts").hidden=!end;
   $("hist-card").hidden=!!view||!hist.length;if(!view&&histDrawn!==hist.join()){histDrawn=hist.join();const ol=$("hist");ol.textContent="";hist.forEach(e=>{const d=dec(e).log,n=d.a.length,t=new Date(d.t0),li=document.createElement("li");
     li.innerHTML="<span></span><a>見る</a><button type=\"button\">消す</button>";li.firstChild.textContent=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")+"　"+n+"駅　"+dur(d.a[n-1].t-d.t0);
@@ -238,8 +238,8 @@ function render(){
   C.forEach((c,i)=>{c.setAttribute("class","");c.setAttribute("r",4);T[i].setAttribute("class","")});
   if(on)for(let i=0;i<=Math.min(n,N-1);i++)C[ab(i)].setAttribute("class","d");
   if(pk){const h=ab(n);C[h].setAttribute("class","h");C[h].setAttribute("r",7);T[h].setAttribute("class","h")}
-  stamps.forEach((li,i)=>{const x=log.a[i];li.className=(x?"ok "+(x.r?"tr ":""):"")+(on&&!end&&i===n?"nx":"");li.firstChild.textContent=x?(x.r?"🚃":"👣"):i+1;li.firstChild.style.transform=x?"rotate("+((i*37)%21-10)+"deg)":""});
-  rows.forEach((li,k)=>{li.className=on&&k<=n?"ok":"";li.lastChild.textContent=k===0?(on?hm(log.t0):""):(k<=n?hm(log.a[k-1].t)+(log.a[k-1].r?" 🚃":""):"")});
+  stamps.forEach((li,i)=>{const x=log.a[i];li.className=(x?"ok "+(x.r?"tr ":""):"")+(on&&!end&&i===n?"nx":"");li.firstChild.textContent=x?(x.r?"電":"歩"):i+1;li.firstChild.style.transform=x?"rotate("+((i*37)%21-10)+"deg)":""});
+  rows.forEach((li,k)=>{li.className=on&&k<=n?"ok":"";li.lastChild.textContent=k===0?(on?hm(log.t0):""):(k<=n?hm(log.a[k-1].t)+(log.a[k-1].r?" 電車":""):"")});
 }
 sel.onchange=()=>{if(view||log.t0!==null)return;log.s=sel.value===""?null:+sel.value;save();render()};
 $("hit").onclick=e=>{const b=e.currentTarget;if(view||b.disabled||log.s===null)return;
@@ -250,7 +250,7 @@ $("hit").onclick=e=>{const b=e.currentTarget;if(view||b.disabled||log.s===null)r
   b.dataset.lock="1";save();render();if(log.a.length)stamps[log.a.length-1].classList.add("new");
   setTimeout(()=>{b.dataset.lock="";render()},1500)};
 $("undo").onclick=()=>{if(view||spinning)return;if(log.a.length){const x=log.a.pop();log.leg={r:x.r?1:0}}else{log.t0=null;log.leg=null}save();render()};
-$("reset").onclick=()=>{if(view)return;if(confirm(log.a.length?"最初からにする。いまの記録は「これまでの記録」に残る":"最初からにする")){keep();const s=log.s;liveOff();const d=log.del;log=blank();log.s=s;log.del=d;save();render()}};
+$("reset").onclick=()=>{if(view)return;if(confirm((log.a.length?"最初からにする。いまの記録は「これまでの記録」に残る":"最初からにする")+(log.live?"。ライブ共有はやめる。送ったリンクは見られなくなる":""))){keep();const s=log.s;liveOff();const d=log.del;log=blank();log.s=s;log.del=d;save();render()}};
 $("spin").onclick=()=>{if(view||spinning||log.t0===null||log.leg||log.a.length>=N)return;
   const k=trains(streak());drawWheel(k);const i=Math.floor(Math.random()*SL),r=TR.slice(0,k).includes(i)?1:0;
   /* 結果は回す前に決めて保存する。途中で閉じても回し直しにならない */
