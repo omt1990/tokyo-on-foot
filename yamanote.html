@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
-<meta name="theme-color" content="#8ED03F">
+<meta name="theme-color" content="#CFECB2">
 <title>山手線一周チャレンジ | Tokyo On Foot</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:type" content="website">
@@ -197,12 +197,12 @@ function build(){if(built===log.s)return;built=log.s;
 const wheel=$("wheel"),DEG=360/SL;let rot=0,spinning=false,drawn=0;
 const streak=()=>{let c=0;for(let i=log.a.length-1;i>=0&&!log.a[i].r;i--)c++;return c};
 function drawWheel(k){if(k===drawn)return;drawn=k;const on=TR.slice(0,k);wheel.textContent="";
-  wheel.style.background="conic-gradient("+[...Array(SL).keys()].map(i=>(on.includes(i)?"var(--blue)":i%2?"var(--paper)":"var(--bg)")+" "+i*DEG+"deg "+(i+1)*DEG+"deg").join(",")+")";
+  wheel.style.background="conic-gradient("+[...Array(SL).keys()].map(i=>(on.includes(i)?"var(--blue)":i%2?"var(--paper)":"var(--soft)")+" "+i*DEG+"deg "+(i+1)*DEG+"deg").join(",")+")";
   for(let i=0;i<SL;i++){const s=document.createElement("span");s.style.transform="rotate("+(i*DEG+DEG/2)+"deg) translateY(-112px)";s.textContent=on.includes(i)?"電車":"歩く";wheel.appendChild(s)}}
 $("r-km").textContent="約"+Math.round(TOTAL)+"km（駅と駅の直線×"+K+"の目安）";
 $("r-h").textContent="約"+dur(TOTAL/V*36e5)+"（全部歩いて、時速"+V+"km。休みは別）";
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
-function confetti(){if(still)return;const c=$("conf"),col=["#8ED03F","#FF5C93","#FFD93B","#6FD3FF","#FFFFFF"];
+function confetti(){/* 紙ふぶきだけ、はっきりした色（薄い色だと地に溶ける） */if(still)return;const c=$("conf"),col=["#8ED03F","#FF5C93","#FFD93B","#6FD3FF","#FFFFFF"];
   for(let i=0;i<36;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=col[i%5];p.style.animationDelay=Math.random()*.5+"s";p.style.animationDuration=1.4+Math.random()*1.2+"s";c.appendChild(p);setTimeout(()=>p.remove(),3400)}}
 let histDrawn=null;
 function render(){
@@ -273,15 +273,15 @@ function rr(x,a,b,w,h,r,f){const p=o=>{x.beginPath();x.moveTo(a+o+r,b+o);x.arcTo
 async function cardImg(){const DF='"M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",sans-serif',BF='"Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif';
   try{await Promise.all([document.fonts.load("900 80px "+DF,"山手線一周チャレンジ0123456789"),document.fonts.load("700 30px "+BF,S.map(v=>v[0]).join("")+"歩いた電車時間発着")])}catch(_){}
   const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),u=sums(),t=new Date(log.t0);
-  x.fillStyle="#FFF4CF";x.fillRect(0,0,1080,1350);x.fillStyle="rgba(22,22,22,.09)";for(let i=18;i<1080;i+=36)for(let j=18;j<1350;j+=36){x.beginPath();x.arc(i,j,3,0,7);x.fill()}
+  x.fillStyle="#FFFBF2";x.fillRect(0,0,1080,1350);x.fillStyle="rgba(22,22,22,.09)";for(let i=18;i<1080;i+=36)for(let j=18;j<1350;j+=36){x.beginPath();x.arc(i,j,3,0,7);x.fill()}
   x.fillStyle="#161616";x.textBaseline="alphabetic";x.font="900 118px "+DF;x.fillText("山手線",64,170);
-  rr(x,64,200,300,140,26,"#8ED03F");x.fillStyle="#161616";x.fillText("一周",96,312);x.font="900 52px "+DF;x.fillText("チャレンジ",400,300);
+  rr(x,64,200,300,140,26,"#CFECB2");x.fillStyle="#161616";x.fillText("一周",96,312);x.font="900 52px "+DF;x.fillText("チャレンジ",400,300);
   x.font="700 34px "+BF;x.fillText(t.getFullYear()+"."+(t.getMonth()+1)+"."+t.getDate()+"　"+st(0)[0]+" 発着",64,410);
   [["歩いた",km(u.w)],["電車",u.tn+"駅"],["時間",dur(log.a[N-1].t-log.t0)]].forEach((v,i)=>{const w=i===2?400:256,a=64+[0,276,552][i];rr(x,a,450,w,130,22,"#FFFFFF");x.fillStyle="#5B5B5B";x.font="700 26px "+BF;x.fillText(v[0],a+22,494);x.fillStyle="#161616";x.font="900 46px "+DF;x.fillText(v[1],a+22,552)});
   rr(x,64,630,952,590,30,"#FFFFFF");x.textAlign="center";
-  for(let i=0;i<N;i++){const cx=64+95.2*(i%10)+47.6,cy=712+165*Math.floor(i/10),r=log.a[i].r;x.beginPath();x.arc(cx,cy,34,0,7);x.fillStyle=r?"#6FD3FF":"#8ED03F";x.fill();x.lineWidth=5;x.strokeStyle="#161616";x.stroke();
+  for(let i=0;i<N;i++){const cx=64+95.2*(i%10)+47.6,cy=712+165*Math.floor(i/10),r=log.a[i].r;x.beginPath();x.arc(cx,cy,34,0,7);x.fillStyle=r?"#BFE4FF":"#CFECB2";x.fill();x.lineWidth=5;x.strokeStyle="#161616";x.stroke();
     x.fillStyle="#161616";x.font="900 26px "+DF;x.fillText(String(i+1),cx,cy+10);const nm=st(i+1)[0];x.font="700 "+(nm.length>4?15:19)+"px "+BF;x.fillText(nm,cx,cy+66)}
-  x.textAlign="left";x.font="700 24px "+BF;x.fillStyle="#8ED03F";x.beginPath();x.arc(84,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#6FD3FF";x.beginPath();x.arc(214,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#161616";x.fillText("歩いた",104,1190);x.fillText("電車",234,1190);
+  x.textAlign="left";x.font="700 24px "+BF;x.fillStyle="#CFECB2";x.beginPath();x.arc(84,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#BFE4FF";x.beginPath();x.arc(214,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#161616";x.fillText("歩いた",104,1190);x.fillText("電車",234,1190);
   x.font="900 40px "+DF;x.fillText("Tokyo On Foot",64,1296);return c}
 $("save-img").onclick=async e=>{if(log.a.length<N)return;const b=e.currentTarget;b.disabled=true;
   try{const c=await cardImg(),bl=await new Promise(r=>c.toBlob(r,"image/png")),t=new Date(log.t0),nm="yamanote-"+t.getFullYear()+String(t.getMonth()+1).padStart(2,"0")+String(t.getDate()).padStart(2,"0")+".png",f=new File([bl],nm,{type:"image/png"});
