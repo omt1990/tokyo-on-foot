@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
 <meta name="theme-color" content="#8ED03F">
-<title>山手線一周 | Tokyo On Foot</title>
+<title>山手線一周チャレンジ | Tokyo On Foot</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tokyo On Foot">
-<meta property="og:title" content="山手線一周 — Tokyo On Foot">
+<meta property="og:title" content="山手線一周チャレンジ — Tokyo On Foot">
 <meta property="og:description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
 <meta property="og:url" content="https://tokyo-on-foot.vercel.app/yamanote.html">
 <meta property="og:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="山手線一周 — Tokyo On Foot">
+<meta name="twitter:title" content="山手線一周チャレンジ — Tokyo On Foot">
 <meta name="twitter:description" content="好きな駅から、山手線を外回りで30駅。区間ごとのルーレットで、歩くか電車かが決まる">
 <meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,8 +27,9 @@
 </head>
 <body>
 <div class="wrap">
+<a class="back" href="./">Tokyo On Foot</a>
 <header class="hero">
-  <h1>山手線<br><em>一周</em></h1>
+  <h1>山手線<br><em>一周</em><span>チャレンジ</span></h1>
   <p id="lead"></p>
   <div class="badge" aria-label="着いた駅の数"><b id="b-n">0</b><span>/ 30駅</span></div>
 </header>
@@ -38,6 +39,7 @@
   <label class="pick" id="pick"><span>出発の駅</span><select id="start"><option value="">駅を選ぶ</option></select></label>
   <div class="leg" id="leg"><div><small id="lb-from">いま</small><b id="from"></b></div><span class="km" id="segkm"></span><div class="r"><small>つぎ</small><b id="to"></b></div></div>
   <div class="res" id="fin" hidden><b id="fin-t"></b><span id="fin-s"></span></div>
+  <div class="finacts" id="fin-acts" hidden><button class="big" id="save-img" type="button">画像で保存</button><button class="big sub" id="fin-link" type="button">記録のリンクを送る</button></div>
   <div class="roubox" id="roubox">
     <p class="msg" id="rou-msg"></p>
     <div class="wheelbox"><div class="pin"></div><div class="wheel" id="wheel"></div></div>
@@ -46,8 +48,8 @@
   <p class="res" id="rou-res" hidden><b id="rou-t"></b><span id="rou-s"></span></p>
   <a class="big map" id="map" target="_blank" rel="noopener" hidden>Google マップで道を見る</a>
   <button class="big" id="hit" type="button"></button>
-  <div class="links"><button id="live" type="button">ライブで共有</button><button id="share" type="button">いまの記録を送る</button><button id="live-off" type="button">ライブをやめる</button><button id="undo" type="button">ひとつ戻す</button></div>
-  <p class="livest" id="live-st" hidden></p>
+  <div class="links"><button id="share" type="button">いまの時点のリンクを送る</button><button id="undo" type="button">ひとつ戻す</button></div>
+  <div class="livebox" id="livebox" hidden><p class="livest" id="live-st" role="status"></p><div class="links"><button id="live" type="button">ライブ共有を始める</button><button id="live-send" type="button">ライブのリンクを送る</button><button id="live-off" type="button">やめる</button></div></div>
 </section>
 
 <section class="stats" aria-label="記録">
@@ -58,25 +60,28 @@
   <div><b id="k-eta-lb">到着の予想</b><span id="k-eta"></span></div>
 </section>
 
-<section class="card"><h2>スタンプ</h2>
+<section class="card" id="c-stamps"><h2>スタンプ</h2>
   <ol id="stamps"></ol>
-  <p class="note">緑＝歩いた　水色＝電車</p>
 </section>
 
 <section class="card"><h2>路線</h2>
   <div id="loop" role="img" aria-label="山手線の路線図。進んだ区間に色が付く"></div>
   <div class="legs" id="legs"></div>
-  <p class="note" id="legs-n">一周の経路を Google マップで開く。10駅ずつ、3本</p>
+  <p class="note" id="legs-n">Google マップ・10駅ずつ3本</p>
 </section>
 
-<section class="card"><h2>時刻</h2>
+<section class="card" id="c-list"><h2>時刻</h2>
   <ol id="list"></ol>
 </section>
 
 <section class="card"><h2>決まり</h2>
-  <dl><dt>出発</dt><dd>好きな駅から。外回りで一周して、同じ駅に戻る</dd><dt>ルーレット</dt><dd>区間ごとに1回まわす。歩くか、電車か。電車は8マス中1マス。歩きが2駅続くと2マス、3駅で3マス、4駅からは4マス。電車に乗ると1マスに戻る</dd><dt>到着</dt><dd>駅の前に着いたら押す</dd><dt>寄り道</dt><dd>自由</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中だけに残る</dd></dl>
+  <dl><dt>出発</dt><dd>好きな駅</dd><dt>向き</dt><dd>外回り</dd><dt>ルーレット</dt><dd>1駅ごとに1回</dd><dt>電車のマス</dt><dd>8マス中1。歩きが2駅続くと2、3駅で3、4駅から4。乗ると1に戻る</dd><dt>到着</dt><dd>駅の前で押す</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中。ライブ共有中は、サーバーにも送る</dd></dl>
   <div class="links"><button id="reset" type="button">最初から</button></div>
 </section>
+<section class="card" id="hist-card" hidden><h2>これまでの記録</h2>
+  <ol id="hist"></ol>
+</section>
+<nav class="others" aria-label="ほかの遊び"><a class="c-pink" href="ori.html">駅ガチャ散歩</a><a class="c-blue" href="nori.html">駅ビンゴバトル</a><a class="c-yellow" href="iwakan.html">違和看</a><a href="kiguya.html">危惧屋</a></nav>
 <footer>
   <p>駅の位置：国土数値情報（鉄道データ N02-24）国土交通省 CC BY 4.0</p>
 </footer>
@@ -124,7 +129,7 @@ log.del=Array.isArray(log.del)?log.del.filter(x=>LIVE.test(x)).slice(-20):[];
 {const h=location.hash,d=h.startsWith("#p=")?dec(h.slice(3)):null,id=h.startsWith("#live=")?h.slice(6):"";
   if(d){view={now:d.now};log=d.log}else if(LIVE.test(id)){view={live:id,msg:"読み込み中"};log=blank()}}
 const shareURL=()=>here()+"#p="+enc();
-/* ライブ共有。Firebase（NORI と同じプロジェクト。下の値は公開してよい値で、守りはデータベースのルール側）。
+/* ライブ共有。Firebase（駅ビンゴバトルと同じプロジェクト。下の値は公開してよい値で、守りはデータベースのルール側）。
    使うときだけ読み込む。送れなくても、端末の記録はそのまま残る。置くのは walks/ID に { o:書いた人, p:上の短い文字, u:時刻 } だけ */
 const FB={apiKey:"AIzaSyBP1DklNhDqSGg1DAysTea_i5DngmUTvBw",authDomain:"nori-6252e.firebaseapp.com",databaseURL:"https://nori-6252e-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"nori-6252e",appId:"1:291725991650:web:18290fd9afbfc30dcdc8bb"},SDK="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
 let fbp=null,liveMsg="",syncT=0;
@@ -135,7 +140,14 @@ function fb(){if(!fbp)fbp=(async()=>{const A=await import(SDK+"app.js"),D=await 
 async function fbAuth(){const f=await fb();if(f.uid)return f;const U=await import(SDK+"auth.js"),au=U.getAuth(f.app);
   if(window.__YM_EMU)U.connectAuthEmulator(au,"http://127.0.0.1:9099",{disableWarnings:true});
   f.uid=(await U.signInAnonymously(au)).user.uid;return f}
-function paint(){const e=$("live-st"),m=!view&&!log.live&&log.del.length?"前のライブの記録を消している途中（電波が戻ると消える）":liveMsg;e.textContent=m;e.hidden=!m||!!view}
+function paint(){const m=!log.live&&log.del.length?"やめたライブのリンクを消している途中（電波が戻ると消える）":liveMsg;$("live-st").textContent=m||(log.live?"ライブ共有中。リンクを送ると見られる":"ライブ共有：していない");$("live-st").classList.toggle("on",!!log.live)}
+/* うまくいかなかった理由。電波が無いときはそう書き、ほかは Firebase の返した印をそのまま出す */
+const why=x=>{if(navigator.onLine===false)return"電波がない";const c=String(x&&(x.code||x.message)||x);return/network|timeout|fetch|import/i.test(c)?"通信できない":/permission/i.test(c)?"サーバーに断られた":/auth/i.test(c)?"サーバーに入れない":"理由が分からない："+c.slice(0,40)};
+/* これまでの記録（端末の中だけ）。一周したときと「最初から」を押したときに、上の短い文字のまま残す */
+const KEYH="yamanote.hist";let hist=[];
+try{const j=JSON.parse(localStorage.getItem(KEYH)||"[]");if(Array.isArray(j))hist=j.filter(x=>typeof x==="string"&&dec(x)).slice(0,30)}catch(_){}
+function saveHist(){try{localStorage.setItem(KEYH,JSON.stringify(hist))}catch(_){}}
+function keep(){if(view||log.t0===null||!log.a.length)return;const e=enc(),k=e.split(".").slice(0,2).join(".")+".";hist=[e].concat(hist.filter(x=>!x.startsWith(k))).slice(0,30);saveHist()}
 /* やめたライブの記録をサーバーから消す。消せなかった分は del に残し、次の機会にもう一度消す */
 async function purge(){if(view||!log.del.length)return;
   let f;try{f=await fbAuth()}catch(_){return}
@@ -145,7 +157,7 @@ function liveOff(){clearTimeout(syncT);if(log.live){log.del.push(log.live);log.l
 function sync(){purge();if(view||!log.live||log.t0===null)return;clearTimeout(syncT);syncT=setTimeout(async()=>{const id=log.live;if(!id||log.t0===null)return;const p=enc();
   liveMsg="ライブ共有：送信待ち";paint();
   try{const f=await fbAuth();if(log.live!==id)return;await f.D.set(f.D.ref(f.db,"walks/"+id),{o:f.uid,p,u:f.D.serverTimestamp()});if(log.live!==id){purge();return}liveMsg="ライブ共有中（"+hm(Date.now())+" に送信）"}
-  catch(_){if(log.live===id)liveMsg="ライブ共有：送れていない"}paint()},300)}
+  catch(x){if(log.live===id)liveMsg="ライブ共有：送れていない（"+why(x)+"）"}paint()},300)}
 function save(){if(view)return;try{localStorage.setItem(KEY,JSON.stringify(log))}catch(_){}sync()}
 /* k＝出発の駅から数えた番号。ab(k)＝S の番号、st(k)＝駅、seg(k)＝k から k+1 までの距離、cum(k)＝出発から k までの距離 */
 const ab=k=>((log.s||0)+k)%N,st=k=>S[ab(k)],seg=k=>SEG[ab(k)];
@@ -192,14 +204,15 @@ $("r-h").textContent="約"+dur(TOTAL/V*36e5)+"（全部歩いて、時速"+V+"km
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 function confetti(){if(still)return;const c=$("conf"),col=["#8ED03F","#FF5C93","#FFD93B","#6FD3FF","#FFFFFF"];
   for(let i=0;i<36;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=col[i%5];p.style.animationDelay=Math.random()*.5+"s";p.style.animationDuration=1.4+Math.random()*1.2+"s";c.appendChild(p);setTimeout(()=>p.remove(),3400)}}
+let histDrawn=null;
 function render(){
   build();
   const n=log.a.length,pk=log.s!==null,on=log.t0!==null,end=n===N,now=view&&view.now||Date.now(),u=sums(),done=cum(n);
-  $("view").hidden=!view;if(view){$("view-t").textContent=view.live?(view.msg||"ライブ（"+hm(view.at)+" に更新・見るだけ）"):"共有された記録（"+hm(view.now)+" の時点・見るだけ）";$("mine").href=here()}
+  $("view").hidden=!view;if(view){$("view-t").textContent=view.live?(view.msg||"ライブ（"+hm(view.at)+" に更新・見るだけ）"):(hist.includes(location.hash.slice(3))?"これまでの記録（見るだけ）":"共有された記録（"+hm(view.now)+" の時点・見るだけ）");$("mine").href=here()}
   $("lead").textContent=(pk?st(0)[0]:"好きな駅")+"から、外回りで30駅。";
   $("b-n").textContent=n;
   $("pick").hidden=on||!!view;sel.value=pk?String(log.s):"";
-  $("leg").hidden=!pk;
+  $("leg").hidden=!pk;$("c-stamps").hidden=!pk;$("c-list").hidden=!pk;
   $("lb-from").textContent=end?"ゴール":"いま";$("from").textContent=st(n)[0];$("to").textContent=end?"":st(n+1)[0];
   $("to").parentNode.hidden=end;$("segkm").hidden=end;$("segkm").textContent=km(seg(n));
   $("fin").hidden=!end;if(end){$("fin-t").textContent=u.tn?"一周！":"歩いて一周！";$("fin-s").textContent="歩き"+km(u.w)+(u.tn?"・電車"+u.tn+"駅":"")+"・"+dur(log.a[N-1].t-log.t0)}
@@ -211,8 +224,11 @@ function render(){
   if(shown){$("rou-t").textContent=tr?"電車！":"歩く！";$("rou-s").textContent=st(n)[0]+"から"+st(n+1)[0]+"まで、"+(tr?"電車に乗る":"歩く")}
   $("map").hidden=!(shown&&!tr);if(shown&&!tr)$("map").href=route(n,n+1);
   const hit=$("hit");hit.hidden=end||und||spinning||!!view;hit.disabled=!pk||hit.dataset.lock==="1";hit.classList.toggle("ride",tr);
-  hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"🚃 電車で":"")+st(n+1)[0]+"に着いた";
-  $("undo").parentNode.hidden=!on||!!view;$("live").textContent=log.live?"ライブのリンクを送る":"ライブで共有";$("live-off").hidden=!log.live;paint();$("reset").parentNode.hidden=!on||!!view;
+  hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"電車で":"")+st(n+1)[0]+"に着いた";
+  $("undo").parentNode.hidden=!on||!!view;$("share").hidden=end;$("livebox").hidden=!on||!!view;$("live").hidden=!!log.live;$("live-send").hidden=!log.live;$("live-off").hidden=!log.live;paint();$("fin-acts").hidden=!end;
+  $("hist-card").hidden=!!view||!hist.length;if(!view&&histDrawn!==hist.join()){histDrawn=hist.join();const ol=$("hist");ol.textContent="";hist.forEach(e=>{const d=dec(e).log,n=d.a.length,t=new Date(d.t0),li=document.createElement("li");
+    li.innerHTML="<span></span><a>見る</a><button type=\"button\">消す</button>";li.firstChild.textContent=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")+"　"+n+"駅　"+dur(d.a[n-1].t-d.t0);
+    li.children[1].href=here()+"#p="+e;li.lastChild.onclick=()=>{if(confirm("この記録を消す")){hist=hist.filter(x=>x!==e);saveHist();render()}};ol.appendChild(li)})}$("reset").parentNode.hidden=!on||!!view;
   $("k-walk").textContent=km(u.w);$("k-train").textContent=u.tn+"駅";$("k-left").textContent=km(TOTAL-done);
   $("k-time").textContent=on?dur((end?log.a[N-1].t:now)-log.t0):"—";
   $("k-eta-lb").textContent=end?"到着":"到着の予想";
@@ -222,36 +238,56 @@ function render(){
   C.forEach((c,i)=>{c.setAttribute("class","");c.setAttribute("r",4);T[i].setAttribute("class","")});
   if(on)for(let i=0;i<=Math.min(n,N-1);i++)C[ab(i)].setAttribute("class","d");
   if(pk){const h=ab(n);C[h].setAttribute("class","h");C[h].setAttribute("r",7);T[h].setAttribute("class","h")}
-  stamps.forEach((li,i)=>{const x=log.a[i];li.className=(x?"ok "+(x.r?"tr ":""):"")+(on&&!end&&i===n?"nx":"");li.firstChild.textContent=x?(x.r?"🚃":"👣"):i+1;li.firstChild.style.transform=x?"rotate("+((i*37)%21-10)+"deg)":""});
-  rows.forEach((li,k)=>{li.className=on&&k<=n?"ok":"";li.lastChild.textContent=k===0?(on?hm(log.t0):""):(k<=n?hm(log.a[k-1].t)+(log.a[k-1].r?" 🚃":""):"")});
+  stamps.forEach((li,i)=>{const x=log.a[i];li.className=(x?"ok "+(x.r?"tr ":""):"")+(on&&!end&&i===n?"nx":"");li.firstChild.textContent=x?(x.r?"電":"歩"):i+1;li.firstChild.style.transform=x?"rotate("+((i*37)%21-10)+"deg)":""});
+  rows.forEach((li,k)=>{li.className=on&&k<=n?"ok":"";li.lastChild.textContent=k===0?(on?hm(log.t0):""):(k<=n?hm(log.a[k-1].t)+(log.a[k-1].r?" 電車":""):"")});
 }
 sel.onchange=()=>{if(view||log.t0!==null)return;log.s=sel.value===""?null:+sel.value;save();render()};
 $("hit").onclick=e=>{const b=e.currentTarget;if(view||b.disabled||log.s===null)return;
   if(log.t0===null){log.t0=nows();log.a=[];log.leg=null;toast("いってらっしゃい！")}
   else if(log.a.length<N&&log.leg){log.a.push({t:nows(),r:log.leg.r?1:0});log.leg=null;
-    const n=log.a.length;confetti();toast(n===N?"一周！ おつかれさま":n+"駅目！ あと"+(N-n)+"駅")}
+    const n=log.a.length;confetti();toast(n===N?"一周！ おつかれさま":n+"駅目！ あと"+(N-n)+"駅");if(n===N)keep()}
   else return;
   b.dataset.lock="1";save();render();if(log.a.length)stamps[log.a.length-1].classList.add("new");
   setTimeout(()=>{b.dataset.lock="";render()},1500)};
 $("undo").onclick=()=>{if(view||spinning)return;if(log.a.length){const x=log.a.pop();log.leg={r:x.r?1:0}}else{log.t0=null;log.leg=null}save();render()};
-$("reset").onclick=()=>{if(view)return;if(confirm("記録を消して、最初からにする")){const s=log.s;liveOff();const d=log.del;log=blank();log.s=s;log.del=d;save();render()}};
+$("reset").onclick=()=>{if(view)return;if(confirm((log.a.length?"最初からにする。いまの記録は「これまでの記録」に残る":"最初からにする")+(log.live?"。ライブ共有はやめる。送ったリンクは見られなくなる":""))){keep();const s=log.s;liveOff();const d=log.del;log=blank();log.s=s;log.del=d;save();render()}};
 $("spin").onclick=()=>{if(view||spinning||log.t0===null||log.leg||log.a.length>=N)return;
   const k=trains(streak());drawWheel(k);const i=Math.floor(Math.random()*SL),r=TR.slice(0,k).includes(i)?1:0;
   /* 結果は回す前に決めて保存する。途中で閉じても回し直しにならない */
   log.leg={r};save();spinning=true;$("spin").disabled=true;
   rot=Math.ceil(rot/360)*360+360*5+(360-(i*DEG+DEG/2));wheel.style.transform="rotate("+rot+"deg)";
   setTimeout(()=>{spinning=false;render();if(r)confetti();toast(r?"電車！":"歩く！")},still?50:5600)};
-$("share").onclick=async()=>{if(view||log.t0===null)return;const u=shareURL();
-  if(navigator.share){try{await navigator.share({title:"山手線一周",url:u})}catch(_){}return}
-  try{await navigator.clipboard.writeText(u);toast("リンクをコピーした")}catch(_){prompt("このリンクを送る",u)}};
-/* ライブは、始める→もう一度押してリンクを送る、の2回に分ける（通信を待ったあとだと、iPhone の共有シートが開けないことがある） */
-$("live").onclick=async e=>{if(view||log.t0===null)return;const b=e.currentTarget;
-  if(log.live){const u=here()+"#live="+log.live;sync();
-    if(navigator.share){try{await navigator.share({title:"山手線一周",url:u})}catch(_){}return}
-    try{await navigator.clipboard.writeText(u);toast("ライブのリンクをコピーした")}catch(_){prompt("このリンクを送る",u)}return}
-  b.disabled=true;
-  try{await fbAuth();const c=new Uint8Array(20);crypto.getRandomValues(c);log.live=Array.from(c,x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");save();render();toast("ライブ共有を始めた。もう一度押すとリンクを送れる")}
-  catch(_){toast("ライブ共有を始められなかった。電波を確かめる")}
+async function sendLink(u,done){if(navigator.share){try{await navigator.share({title:"山手線一周チャレンジ",url:u})}catch(_){}return}
+  try{await navigator.clipboard.writeText(u);toast(done)}catch(_){prompt("このリンクを送る",u)}}
+$("share").onclick=()=>{if(view||log.t0===null)return;sendLink(shareURL(),"リンクをコピーした")};
+$("fin-link").onclick=()=>{if(log.t0===null)return;sendLink(view&&!view.live?location.href:shareURL(),"リンクをコピーした")};
+/* ライブは、始めるボタンと、リンクを送るボタンを分ける（通信を待ったあとだと、iPhone の共有シートが開けないことがある） */
+$("live").onclick=async e=>{if(view||log.t0===null||log.live)return;const b=e.currentTarget;b.disabled=true;liveMsg="ライブ共有：始めている";paint();
+  try{await fbAuth();const c=new Uint8Array(20);crypto.getRandomValues(c);log.live=Array.from(c,x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("");liveMsg="";save();render();toast("ライブ共有を始めた")}
+  catch(x){liveMsg="ライブ共有：始められなかった（"+why(x)+"）";paint();toast("ライブ共有を始められなかった")}
+  b.disabled=false};
+$("live-send").onclick=()=>{if(view||!log.live)return;sync();sendLink(here()+"#live="+log.live,"ライブのリンクをコピーした")};
+/* 一周の記録を1枚の画像にする。名前と写真は入れない */
+function rr(x,a,b,w,h,r,f){const p=o=>{x.beginPath();x.moveTo(a+o+r,b+o);x.arcTo(a+o+w,b+o,a+o+w,b+o+h,r);x.arcTo(a+o+w,b+o+h,a+o,b+o+h,r);x.arcTo(a+o,b+o+h,a+o,b+o,r);x.arcTo(a+o,b+o,a+o+w,b+o,r);x.closePath()};
+  x.fillStyle="#161616";p(10);x.fill();p(0);x.fillStyle=f;x.fill();x.lineWidth=6;x.strokeStyle="#161616";x.stroke()}
+async function cardImg(){const DF='"M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",sans-serif',BF='"Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif';
+  try{await Promise.all([document.fonts.load("900 80px "+DF,"山手線一周チャレンジ0123456789"),document.fonts.load("700 30px "+BF,S.map(v=>v[0]).join("")+"歩いた電車時間発着")])}catch(_){}
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),u=sums(),t=new Date(log.t0);
+  x.fillStyle="#FFF4CF";x.fillRect(0,0,1080,1350);x.fillStyle="rgba(22,22,22,.09)";for(let i=18;i<1080;i+=36)for(let j=18;j<1350;j+=36){x.beginPath();x.arc(i,j,3,0,7);x.fill()}
+  x.fillStyle="#161616";x.textBaseline="alphabetic";x.font="900 118px "+DF;x.fillText("山手線",64,170);
+  rr(x,64,200,300,140,26,"#8ED03F");x.fillStyle="#161616";x.fillText("一周",96,312);x.font="900 52px "+DF;x.fillText("チャレンジ",400,300);
+  x.font="700 34px "+BF;x.fillText(t.getFullYear()+"."+(t.getMonth()+1)+"."+t.getDate()+"　"+st(0)[0]+" 発着",64,410);
+  [["歩いた",km(u.w)],["電車",u.tn+"駅"],["時間",dur(log.a[N-1].t-log.t0)]].forEach((v,i)=>{const w=i===2?400:256,a=64+[0,276,552][i];rr(x,a,450,w,130,22,"#FFFFFF");x.fillStyle="#5B5B5B";x.font="700 26px "+BF;x.fillText(v[0],a+22,494);x.fillStyle="#161616";x.font="900 46px "+DF;x.fillText(v[1],a+22,552)});
+  rr(x,64,630,952,590,30,"#FFFFFF");x.textAlign="center";
+  for(let i=0;i<N;i++){const cx=64+95.2*(i%10)+47.6,cy=712+165*Math.floor(i/10),r=log.a[i].r;x.beginPath();x.arc(cx,cy,34,0,7);x.fillStyle=r?"#6FD3FF":"#8ED03F";x.fill();x.lineWidth=5;x.strokeStyle="#161616";x.stroke();
+    x.fillStyle="#161616";x.font="900 26px "+DF;x.fillText(String(i+1),cx,cy+10);const nm=st(i+1)[0];x.font="700 "+(nm.length>4?15:19)+"px "+BF;x.fillText(nm,cx,cy+66)}
+  x.textAlign="left";x.font="700 24px "+BF;x.fillStyle="#8ED03F";x.beginPath();x.arc(84,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#6FD3FF";x.beginPath();x.arc(214,1182,12,0,7);x.fill();x.stroke();x.fillStyle="#161616";x.fillText("歩いた",104,1190);x.fillText("電車",234,1190);
+  x.font="900 40px "+DF;x.fillText("Tokyo On Foot",64,1296);return c}
+$("save-img").onclick=async e=>{if(log.a.length<N)return;const b=e.currentTarget;b.disabled=true;
+  try{const c=await cardImg(),bl=await new Promise(r=>c.toBlob(r,"image/png")),t=new Date(log.t0),nm="yamanote-"+t.getFullYear()+String(t.getMonth()+1).padStart(2,"0")+String(t.getDate()).padStart(2,"0")+".png",f=new File([bl],nm,{type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("画像を保存した")}}
+  catch(_){toast("画像を作れなかった")}
   b.disabled=false};
 $("live-off").onclick=()=>{if(view||!log.live)return;if(confirm("ライブ共有をやめる。送ったリンクは見られなくなる")){liveOff();save();render();toast("ライブ共有をやめた")}};
 if(view&&view.live)fb().then(f=>f.D.onValue(f.D.ref(f.db,"walks/"+view.live),sn=>{const v=sn.val(),d=v&&dec(v.p);

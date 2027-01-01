@@ -3,50 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="トランプで動く、チーム対抗の駅ビンゴ">
-<meta name="theme-color" content="#1F3352">
-<title>NORI | Tokyo On Foot</title>
+<meta name="description" content="トランプを引いて、出た数だけ電車に乗る。着いた駅でビンゴ。チーム対戦">
+<meta name="theme-color" content="#FFF4CF">
+<title>駅ビンゴバトル | Tokyo On Foot</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/nori.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tokyo On Foot">
-<meta property="og:title" content="NORI — Tokyo On Foot">
-<meta property="og:description" content="トランプで動く、チーム対抗の駅ビンゴ">
+<meta property="og:title" content="駅ビンゴバトル — Tokyo On Foot">
+<meta property="og:description" content="トランプを引いて、出た数だけ電車に乗る。着いた駅でビンゴ。チーム対戦">
 <meta property="og:url" content="https://tokyo-on-foot.vercel.app/nori.html">
 <meta property="og:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NORI — Tokyo On Foot">
-<meta name="twitter:description" content="トランプで動く、チーム対抗の駅ビンゴ">
+<meta name="twitter:title" content="駅ビンゴバトル — Tokyo On Foot">
+<meta name="twitter:description" content="トランプを引いて、出た数だけ電車に乗る。着いた駅でビンゴ。チーム対戦">
 <meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200;300;400&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-<a class="back" href="index.html">Tokyo On Foot</a>
-<header class="shero">
-  <div><div class="head"><span class="num">02</span><h1 class="name">NORI</h1><span class="tag">対戦</span></div><p class="sub">乗って、そろえる。</p></div>
-  <div class="pic"><img src="img/nori-1.jpg" alt="" width="700" height="700"><img src="img/nori-2.jpg" alt="" width="700" height="700"><img src="img/nori-3.jpg" alt="" width="700" height="700"><img src="img/nori-4.jpg" alt="" width="700" height="700"><div class="card"><i></i><b>NORI</b></div></div>
-</header>
-<section class="sec"><h2>遊び方</h2>
-  <div class="flow"><div><b>01</b>トランプを引く（アプリでも、手持ちでも）</div><div><b>02</b>出た数だけ乗る。上りか下りかは自由、端で折り返す</div><div><b>03</b>着いた駅を押す。盤が埋まる</div></div></section>
-<section class="sec"><h2>札</h2>
-  <div class="cards"><div><b>A</b><span>1駅</span></div><div><b>2–10</b><span>その数</span></div><div><b>J</b><span>11駅</span></div><div><b>Q</b><span>12駅</span></div><div><b>K</b><span>13駅</span></div><div><b style="font-size:14px;line-height:22px">JOKER</b><span>路線の好きな駅</span></div></div></section>
-<section class="sec"><h2>時間</h2>
-  <table><thead><tr><th></th><th>2h</th><th>4h</th><th>8h</th></tr></thead><tbody>
+<div class="wrap page">
+<a class="back" href="./">Tokyo On Foot</a>
+<header class="top c-blue"><span class="no">02</span><h1>駅ビンゴバトル</h1><div class="pics"><img src="img/nori-1.jpg" alt="" width="700" height="700"><img src="img/nori-2.jpg" alt="" width="700" height="700"><img src="img/nori-3.jpg" alt="" width="700" height="700"><img src="img/nori-4.jpg" alt="" width="700" height="700"></div><ul class="tags"><li>チーム対戦</li><li>2・4・8時間</li></ul></header>
+<section class="card"><h2>遊び方</h2>
+  <ol class="flow tall"><li><b>1</b>トランプを引く</li><li class="ar" aria-hidden="true">↓</li><li><b>2</b>出た数だけ乗る</li><li class="ar" aria-hidden="true">↓</li><li><b>3</b>着いた駅のマスを埋める</li></ol></section>
+<section class="card"><h2>札</h2>
+  <div class="deck"><div><b>A</b><span>1駅</span></div><div><b>2–10</b><span>その数</span></div><div><b>J</b><span>11駅</span></div><div><b>Q</b><span>12駅</span></div><div><b>K</b><span>13駅</span></div><div><b>JOKER</b><span>好きな駅</span></div></div></section>
+<section class="card"><h2>時間</h2>
+  <table><thead><tr><th></th><th>2時間</th><th>4時間</th><th>8時間</th></tr></thead><tbody>
   <tr><td class="h">駅の盤</td><td>3×3</td><td>4×4</td><td>5×5</td></tr>
-  <tr><td class="h">路線</td><td>1〜2本</td><td>3〜4本</td><td>全路線</td></tr>
-  <tr><td class="h">お題</td><td>なし</td><td>3×3</td><td>4×4</td></tr>
-  <tr><td class="h">相手の盤が隠れる</td><td>最後の20分</td><td>最後の40分</td><td>最後の80分</td></tr></tbody></table></section>
-<section class="sec"><h2>得点</h2>
-  <div><p class="eq">駅pt <i>×</i> (お題pt + 1)</p><p class="note">駅pt＝埋めたマス＋そろった列×3。お題pt＝達成したお題＋そろった列×3</p></div></section>
-<section class="sec"><h2>進め方</h2>
-  <div class="kv"><div><b>チーム</b>2つ以上。入るチームは自分で決める</div><div><b>お題</b>着いた駅でやること。達成するとお題の盤が埋まる</div><div><b>開始</b>参加者の誰かがアプリで押す</div><div><b>終了</b>時間がきたら自動</div></div></section>
-<section class="cta"><a class="btn big" href="https://nori-olive-eta.vercel.app" target="_blank" rel="noopener">遊ぶ</a></section>
+  <tr><td class="h">路線</td><td>1〜2本</td><td>3〜4本</td><td>全部</td></tr>
+  <tr><td class="h">お題の盤</td><td>なし</td><td>3×3</td><td>4×4</td></tr>
+  <tr><td class="h">相手の盤が隠れる</td><td>残り20分</td><td>残り40分</td><td>残り80分</td></tr></tbody></table></section>
+<section class="card"><h2>得点</h2>
+  <p class="eq">駅の点 ×（お題の点 + 1）<small>点 ＝ 埋めたマス ＋ そろった列 × 3</small></p></section>
+<section class="card"><h2>進め方</h2>
+  <dl class="kv"><dt>チーム</dt><dd>2つから</dd><dt>開始</dt><dd>チームのだれかが押す</dd><dt>終了</dt><dd>時間で自動</dd></dl></section>
+<a class="big out" href="https://nori-olive-eta.vercel.app" target="_blank" rel="noopener">遊ぶ</a>
+<nav class="others" aria-label="ほかの遊び"><a class="c-pink" href="ori.html">駅ガチャ散歩</a><a class="c-green" href="yamanote.html">山手線一周<wbr>チャレンジ</a><a class="c-yellow" href="iwakan.html">違和看</a><a class="" href="kiguya.html">危惧屋</a></nav>
 <footer>
   <p>写真：Unsplash、Pexels、ぱくたそ</p>
 </footer>
