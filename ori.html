@@ -3,51 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="帰る駅と時間を選んで、駅ガチャを引く">
-<meta name="theme-color" content="#1F3352">
-<title>ORI | Tokyo On Foot</title>
+<meta name="description" content="降りる駅をガチャで決めて、歩く">
+<meta name="theme-color" content="#FFF4CF">
+<title>駅ガチャ散歩 | Tokyo On Foot</title>
 <link rel="canonical" href="https://tokyo-on-foot.vercel.app/ori.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tokyo On Foot">
-<meta property="og:title" content="ORI — Tokyo On Foot">
-<meta property="og:description" content="帰る駅と時間を選んで、駅ガチャを引く">
+<meta property="og:title" content="駅ガチャ散歩 — Tokyo On Foot">
+<meta property="og:description" content="降りる駅をガチャで決めて、歩く">
 <meta property="og:url" content="https://tokyo-on-foot.vercel.app/ori.html">
 <meta property="og:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORI — Tokyo On Foot">
-<meta name="twitter:description" content="帰る駅と時間を選んで、駅ガチャを引く">
+<meta name="twitter:title" content="駅ガチャ散歩 — Tokyo On Foot">
+<meta name="twitter:description" content="降りる駅をガチャで決めて、歩く">
 <meta name="twitter:image" content="https://tokyo-on-foot.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200;300;400&family=Shippori+Mincho+B1:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-<a class="back" href="index.html">Tokyo On Foot</a>
-<header class="shero">
-  <div><div class="head"><span class="num">01</span><h1 class="name">ORI</h1><span class="tag">ひとり</span></div><p class="sub">降りて、歩く。</p></div>
-  <div class="pic"><img src="img/ori-1.jpg" alt="" width="700" height="700"><img src="img/ori-2.jpg" alt="" width="700" height="700"><img src="img/ori-3.jpg" alt="" width="700" height="700"><img src="img/ori-4.jpg" alt="" width="700" height="700"><div class="card"><i></i><b>ORI</b></div></div>
-</header>
-<section class="sec"><h2>遊び方</h2>
-  <div class="flow"><div><b>01</b>帰る駅・範囲・時間を選ぶ</div><div><b>02</b>駅ガチャを引く</div><div><b>03</b>出た駅で降りて、歩く</div></div></section>
-<section class="sec"><h2>選ぶ</h2>
-  <div class="kv"><div><b>帰る</b>出た駅から、帰る駅まで歩く</div><div><b>駅から駅へ</b>出発も到着も抽選。歩いたあとは電車</div><div><b>範囲</b>都心＝千代田・中央・港・新宿・渋谷・文京・台東・豊島・目黒・品川／23区／都内</div></div></section>
-<section class="sec" id="draw-sec"><h2>駅ガチャ</h2>
+<div class="wrap page">
+<a class="back" href="./">Tokyo On Foot</a>
+<header class="top c-pink"><span class="no">01</span><h1>駅ガチャ散歩</h1><div class="pics"><img src="img/ori-1.jpg" alt="" width="700" height="700"><img src="img/ori-2.jpg" alt="" width="700" height="700"><img src="img/ori-3.jpg" alt="" width="700" height="700"><img src="img/ori-4.jpg" alt="" width="700" height="700"></div><ul class="tags"><li>ひとり</li><li>1時間〜</li></ul></header>
+<section class="card"><h2>遊び方</h2>
+  <ol class="flow tall"><li><b>1</b>駅ガチャを引く</li><li class="ar" aria-hidden="true">↓</li><li><b>2</b>出た駅で降りる</li><li class="ar" aria-hidden="true">↓</li><li><b>3</b>歩く</li></ol></section>
+<section class="card" id="draw-sec"><h2>駅ガチャ</h2>
   <div class="tool">
-    <div class="row" role="group" aria-label="モード"><button id="m-home" aria-pressed="true">帰る</button><button id="m-ab" aria-pressed="false">駅から駅へ</button></div>
-    <div class="row" id="homerow"><input id="home" list="stlist" placeholder="帰る駅" autocomplete="off" enterkeyhint="done" aria-describedby="homemsg"><datalist id="stlist"></datalist><span id="homemsg" aria-live="polite"></span></div>
+    <div class="row" role="group" aria-label="モード"><button id="m-home" aria-pressed="true">帰る駅まで</button><button id="m-ab" aria-pressed="false">駅から駅へ</button></div>
+    <div class="row" id="homerow"><input id="home" list="stlist" placeholder="帰る駅" aria-label="帰る駅" autocomplete="off" enterkeyhint="done" aria-describedby="homemsg"><datalist id="stlist"></datalist><span id="homemsg" aria-live="polite"></span></div>
     <div class="row" role="group" aria-label="範囲"><button id="a-core" aria-pressed="true">都心</button><button id="a-23" aria-pressed="false">23区</button><button id="a-all" aria-pressed="false">都内</button></div>
     <div class="row" role="group" aria-label="歩く時間" id="times"></div>
-    <div class="row"><button class="go" id="draw">駅ガチャを引く</button><span id="drawmsg" aria-live="polite"></span></div>
-    <div class="plate" id="plate"><div class="bar"></div><div class="in">
-      <div class="st"><div><div class="nm" id="from">—</div></div><div class="mid">徒歩<span id="hrs">—</span></div><div class="r"><div class="nm" id="to">—</div></div></div>
+    <button class="go" id="draw">駅ガチャを引く</button><span id="drawmsg" aria-live="polite"></span>
+    <div class="plate" id="plate">
+      <div class="st"><div><small>降りる</small><div class="nm" id="from">—</div></div><div class="mid">徒歩<span id="hrs">—</span></div><div class="r"><small id="lb-to">帰る</small><div class="nm" id="to">—</div></div></div>
       <div class="pf" id="pf" hidden><a id="map" href="#" target="_blank" rel="noopener">経路</a><div class="acts"><a id="post" href="#" target="_blank" rel="noopener">Xに投稿</a><button class="lk" id="copy" type="button">コピー</button></div></div>
-    </div></div>
+    </div>
   </div></section>
+<nav class="others" aria-label="ほかの遊び"><a class="c-blue" href="nori.html">駅ビンゴバトル</a><a class="c-green" href="yamanote.html">山手線一周<wbr>チャレンジ</a><a class="c-yellow" href="iwakan.html">違和看</a><a class="" href="kiguya.html">危惧屋</a></nav>
 <footer>
   <p>駅の位置：「国土数値情報（鉄道データ）」（国土交通省）を加工して作成</p>
   <p>写真：Unsplash、Pexels、ぱくたそ</p>
@@ -81,13 +77,13 @@ function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 const times=document.getElementById("times");
 T.forEach((o,i)=>{const b=document.createElement("button");b.id="t"+i;b.textContent=o.l;b.setAttribute("aria-pressed",i===t);
   b.onclick=()=>{t=i;[...times.children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i))};times.appendChild(b)});
-function setMode(m){mode=m;document.getElementById("m-home").setAttribute("aria-pressed",m==="home");document.getElementById("m-ab").setAttribute("aria-pressed",m==="ab");document.getElementById("homerow").hidden=m!=="home"}
+function setMode(m){mode=m;document.getElementById("m-home").setAttribute("aria-pressed",m==="home");document.getElementById("m-ab").setAttribute("aria-pressed",m==="ab");document.getElementById("homerow").hidden=m!=="home";document.getElementById("lb-to").textContent=m==="home"?"帰る":"ゴール"}
 document.getElementById("m-home").onclick=()=>setMode("home");
 document.getElementById("m-ab").onclick=()=>setMode("ab");
 let last="";
 function link(a,b){return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+a[0]+","+a[1]+"&destination="+b[0]+","+b[1]}
 let cur=[];
-function shareText(){return cur.length?"ORI｜"+cur[0]+" → "+cur[1]+"｜"+cur[2]+" #TokyoOnFoot":"ORI #TokyoOnFoot"}
+function shareText(){return cur.length?"駅ガチャ散歩｜"+cur[0]+" → "+cur[1]+"｜"+cur[2]+" #TokyoOnFoot":"駅ガチャ散歩 #TokyoOnFoot"}
 function setShare(){document.getElementById("post").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText())}
 document.getElementById("copy").onclick=async e=>{const b=e.currentTarget,s=shareText();
   try{await navigator.clipboard.writeText(s);b.textContent="コピー済み"}catch(_){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");b.textContent="コピー済み"}catch(__){}ta.remove()}

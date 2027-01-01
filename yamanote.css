@@ -1,4 +1,4 @@
-/* 山手線一周：このページだけの見た目。ほかのページ（和紙と藍）とは別に、太い線とはっきりした色で組む */
+/* 山手線一周チャレンジ。色・書体・線は style.css と同じ */
 :root{--ink:#161616;--bg:#FFF4CF;--paper:#FFFFFF;--green:#8ED03F;--green-d:#5FA51E;--pink:#FF5C93;--yellow:#FFD93B;--blue:#6FD3FF;--sub:#5B5B5B;
   --disp:"M PLUS Rounded 1c","Hiragino Sans","Yu Gothic",system-ui,sans-serif;--body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
@@ -91,7 +91,7 @@ dt{font-weight:900;white-space:nowrap}dd{margin:0}
 footer{font-size:11.5px;color:var(--sub);line-height:1.8}
 footer p{margin:0}
 /* お知らせと紙ふぶき */
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;visibility:hidden;z-index:20;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-family:var(--disp);font-weight:900;font-size:16px;line-height:1.3;border-radius:100px;padding:12px 22px;text-align:center;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s,visibility .35s}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-40px);opacity:0;visibility:hidden;z-index:20;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-family:var(--disp);font-weight:900;font-size:16px;line-height:1.3;border-radius:100px;padding:12px 22px;text-align:center;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s,visibility .35s}
 #toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 #conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:19}
 #conf i{position:absolute;top:-20px;width:11px;height:16px;border:2px solid var(--ink);animation:fall 1.9s linear forwards}
@@ -99,3 +99,25 @@ footer p{margin:0}
 @keyframes pop{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
 #stamps li.new i{animation:pop .5s ease-out}
 @media (prefers-reduced-motion:reduce){.wheel{transition:none}#toast{transition:none}#conf{display:none}#stamps li.new i{animation:none}}
+/* 入口へ戻る・題の3行目 */
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--disp);font-weight:900;font-size:14px;text-decoration:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:100px;padding:6px 16px}
+.back::before{content:"\2190"}
+.hero h1 span{display:block;font-size:.4em;margin-top:.5em}
+/* ライブ共有の状態（いつも出す） */
+.livebox{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:10px 12px 12px}
+.livest{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.livest::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper)}
+.livest.on::before{background:var(--pink)}
+/* 一周したあと */
+.finacts{display:flex;flex-direction:column;gap:14px}
+.big.sub{min-height:56px;font-size:17px;background:var(--paper)}
+#hist{list-style:none;margin:0;padding:0;font-size:14px}
+#hist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center;border-bottom:2px dotted #D5D5D5;padding:6px 2px;font-weight:700;font-variant-numeric:tabular-nums}
+#hist li:last-child{border-bottom:0}
+#hist a,#hist button{min-height:44px;display:inline-flex;align-items:center;font-family:var(--body);font-weight:700;font-size:13px;text-decoration:none;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:100px;padding:6px 14px}
+/* ほかの遊び */
+.others{display:flex;flex-wrap:wrap;gap:8px}
+.others a{min-height:44px;display:inline-flex;align-items:center;font-weight:900;font-size:14px;text-decoration:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:100px;padding:6px 14px}
+.others .c-pink{background:#FF8FB4}.others .c-blue{background:var(--blue)}.others .c-yellow{background:var(--yellow)}
+#hist li span{grid-column:1/-1}
+#hist li a{grid-column:2}
