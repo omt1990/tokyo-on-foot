@@ -107,7 +107,7 @@ footer p{margin:0}
 @media (prefers-reduced-motion:no-preference){.plate.new{animation:pop .45s ease-out}@keyframes pop{0%{transform:scale(.94) rotate(-2deg)}60%{transform:scale(1.03) rotate(1deg)}100%{transform:none}}}
 @media (prefers-reduced-motion:reduce){.game{transition:none}}
 /* 危惧屋：店を主役にする。傾き・色の面を外す。テーマの色（橙）は、名前の下線だけ */
-.quiet .top h1,.game.quiet h2{align-self:flex-start;background:linear-gradient(transparent 70%,var(--orange) 70%)}
+.quiet .top h1,.game.quiet h2,.game.quiet h3{align-self:flex-start;background:linear-gradient(transparent 70%,var(--orange) 70%)}
 .quiet .top{background:var(--paper)}
 .quiet .pics img{transform:none}
 .quiet .card h2{background:var(--paper);transform:none}
@@ -132,8 +132,17 @@ footer p{margin:0}
 .mini.bingo div{display:grid;grid-template-columns:repeat(3,24px);grid-auto-rows:24px;gap:3px;padding:4px;background:var(--ink);border-radius:8px;transform:rotate(3deg)}
 .mini.bingo div i{background:var(--paper);border-radius:3px}
 .mini.bingo div i.on{background:var(--yellow)}
-/* 入口：広い画面は 3枚＋2枚 */
-@media (min-width:980px){.games{grid-template-columns:repeat(6,minmax(0,1fr))}.game{grid-column:span 2}.game:nth-child(n+4){grid-column:span 3}}
+/* 入口：広い画面は 3枚を横に */
+@media (min-width:980px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 入口：ほかの企画（違和看・危惧屋）。遊びの並びとは別の、小さい枠 */
+.more{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.more h2{margin:0;align-self:flex-start;font-family:var(--disp);font-weight:900;font-size:16px;line-height:1.2;background:var(--paper);border:2.5px solid var(--ink);border-radius:100px;padding:4px 14px 5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}
+.game.sm{padding:12px 12px 14px;gap:8px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}
+.game.sm:hover{box-shadow:6px 6px 0 var(--ink)}
+.game.sm h3{margin:0;font-family:var(--disp);font-weight:900;font-size:24px;line-height:1.15;align-self:flex-start}
+.game.sm h3 small{display:block;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.2em;margin-bottom:2px}
+.game.sm::after{content:"\2192";position:absolute;right:12px;top:10px;font-family:var(--disp);font-weight:900;font-size:18px;line-height:1}
 .flow.tall{grid-template-columns:1fr;gap:4px}
 .flow.tall li{flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:8px 14px;text-align:left;font-size:17px}
 .flow.tall li b{font-size:15px;width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--paper);border:2.5px solid var(--ink);border-radius:50%;color:var(--ink)}
