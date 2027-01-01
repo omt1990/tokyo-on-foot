@@ -28,11 +28,7 @@
 <body>
 <div class="wrap">
 <a class="back" href="./">Tokyo On Foot</a>
-<header class="hero">
-  <h1>山手線<br><em>一周</em><span>チャレンジ</span></h1>
-  <p id="lead"></p>
-  <div class="badge" aria-label="着いた駅の数"><b id="b-n">0</b><span>/ 30駅</span></div>
-</header>
+<header class="top"><span class="no">03</span><h1>山手線一周<wbr>チャレンジ</h1><ul class="tags"><li>何人でも</li><li>30駅</li><li>1日</li></ul><div class="badge" aria-label="着いた駅の数"><b id="b-n">0</b><span>/ 30駅</span></div></header>
 
 <section class="card now" aria-label="いまの区間">
   <p class="view" id="view" hidden><span id="view-t"></span><a id="mine">自分の記録を開く</a></p>
@@ -209,7 +205,7 @@ function render(){
   build();
   const n=log.a.length,pk=log.s!==null,on=log.t0!==null,end=n===N,now=view&&view.now||Date.now(),u=sums(),done=cum(n);
   $("view").hidden=!view;if(view){$("view-t").textContent=view.live?(view.msg||"ライブ（"+hm(view.at)+" に更新・見るだけ）"):(hist.includes(location.hash.slice(3))?"これまでの記録（見るだけ）":"共有された記録（"+hm(view.now)+" の時点・見るだけ）");$("mine").href=here()}
-  $("lead").textContent=(pk?st(0)[0]:"好きな駅")+"から、外回りで30駅。";
+  
   $("b-n").textContent=n;
   $("pick").hidden=on||!!view;sel.value=pk?String(log.s):"";
   $("leg").hidden=!pk;$("c-stamps").hidden=!pk;$("c-list").hidden=!pk;
