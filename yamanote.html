@@ -71,7 +71,7 @@
 </section>
 
 <section class="card"><h2>決まり</h2>
-  <dl><dt>出発</dt><dd>好きな駅</dd><dt>向き</dt><dd>外回り</dd><dt>ルーレット</dt><dd>1駅ごとに1回</dd><dt>電車のマス</dt><dd>8マス中1。歩きが2駅続くと2、3駅で3、4駅から4。乗ると1に戻る</dd><dt>到着</dt><dd>駅の前で押す</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中。ライブ共有中は、サーバーにも送る</dd></dl>
+  <dl><dt>出発</dt><dd>好きな駅</dd><dt>向き</dt><dd>外回り</dd><dt>ルーレット</dt><dd>1駅ごとに1回（8マス）</dd><dt>電車のマス</dt><dd>はじめは1マス。歩きが続くと増え、2駅で2マス、3駅で3マス、4駅から4マス。乗ると1マスに戻る</dd><dt>到着</dt><dd>駅の前で「着いた」を押す</dd><dt>距離</dt><dd id="r-km"></dd><dt>時間</dt><dd id="r-h"></dd><dt>記録</dt><dd>この端末の中。ライブ共有中は、サーバーにも送る</dd></dl>
   <div class="links"><button id="reset" type="button">最初から</button></div>
 </section>
 <section class="card" id="hist-card" hidden><h2>これまでの記録</h2>
@@ -220,7 +220,7 @@ function render(){
   if(shown){$("rou-t").textContent=tr?"電車！":"歩く！";$("rou-s").textContent=st(n)[0]+"から"+st(n+1)[0]+"まで、"+(tr?"電車に乗る":"歩く")}
   $("map").hidden=!(shown&&!tr);if(shown&&!tr)$("map").href=route(n,n+1);
   const hit=$("hit");hit.hidden=end||und||spinning||!!view;hit.disabled=!pk||hit.dataset.lock==="1";hit.classList.toggle("ride",tr);
-  hit.textContent=!pk?"出発の駅を選ぶ":!on?st(0)[0]+"を出発":(tr?"電車で":"")+st(n+1)[0]+"に着いた";
+  hit.textContent=!pk?"出発":!on?st(0)[0]+"を出発":(tr?"電車で":"")+st(n+1)[0]+"に着いた";
   $("undo").parentNode.hidden=!on||!!view;$("share").hidden=end;$("livebox").hidden=!on||!!view;$("live").hidden=!!log.live;$("live-send").hidden=!log.live;$("live-off").hidden=!log.live;paint();$("fin-acts").hidden=!end;
   $("hist-card").hidden=!!view||!hist.length;if(!view&&histDrawn!==hist.join()){histDrawn=hist.join();const ol=$("hist");ol.textContent="";hist.forEach(e=>{const d=dec(e).log,n=d.a.length,t=new Date(d.t0),li=document.createElement("li");
     li.innerHTML="<span></span><a>見る</a><button type=\"button\">消す</button>";li.firstChild.textContent=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")+"　"+n+"駅　"+dur(d.a[n-1].t-d.t0);
