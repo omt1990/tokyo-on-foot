@@ -17,6 +17,7 @@ a{color:inherit}
 .hero{position:relative;padding:6px 0 4px;max-width:560px}
 .hero h1{margin:0;font-family:var(--disp);font-weight:900;font-size:clamp(54px,17vw,96px);line-height:1.04;letter-spacing:.01em}
 /* ロゴ：5つの O が、5つの遊びの色 */
+.hero .lead{margin:10px 0 0;font-weight:900;font-size:18px}
 .hero h1 .o{display:inline-block;width:.56em;height:.56em;border-radius:50%;border:.085em solid var(--ink);vertical-align:-.03em;margin:0 .02em;background:radial-gradient(var(--bg) 0 24%,var(--ink) 25% 36%,var(--c) 37%)}
 .hero h1 .o.cap{width:.74em;height:.74em;vertical-align:-.04em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
